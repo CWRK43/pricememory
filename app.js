@@ -12,6 +12,290 @@ var UNITS = {
   pcs: { factor: 1,    dimension: 'count',  baseUnit: 'pcs', standardPer: 'pc' }
 };
 
+/* ------------------------------------------------------------------ */
+/* Internationalization (English / Persian).                           */
+/* The UI language is a display preference only: it never changes     */
+/* stored entries, basket keys, or the currency setting.              */
+/* ------------------------------------------------------------------ */
+
+var SUPPORTED_LANGUAGES = ['en', 'fa'];
+
+var I18N = {
+  en: {
+    metaTitle: 'PriceMemory — your personal price memory',
+    metaDescription: 'PriceMemory — record product prices over time, compare unit prices, spot shrinkflation, and track your personal basket inflation. All data stays on your device.',
+    skipLink: 'Skip to main content',
+    tagline: 'Remember what things used to cost.',
+    languageLabel: 'Language',
+    languageAria: 'Interface language',
+    languageSet: 'Language set to English.',
+    currencyLabel: 'Currency',
+    currencyAria: 'Currency symbol or code',
+    currencySet: 'Currency set to {currency}.',
+    installBtn: 'Install app',
+    installHint: 'To install: open your browser menu and choose “Add to Home Screen” or “Install app”. PriceMemory then works offline, like a native app.',
+    installed: 'PriceMemory installed. It now works offline.',
+    statsAria: 'Summary',
+    statProducts: 'Products',
+    statPurchases: 'Purchases',
+    statBasket: 'Basket inflation',
+    statShrink: 'Shrinkflation alerts',
+    addHeading: 'Add a purchase',
+    productName: 'Product name *',
+    productNamePlaceholder: 'e.g. Coffee beans',
+    brand: 'Brand',
+    brandPlaceholder: 'e.g. Acme',
+    optional: '(optional)',
+    pricePaid: 'Price paid *',
+    pricePlaceholder: '8.99',
+    quantityAmount: 'Quantity amount *',
+    amountPlaceholder: '500',
+    quantityUnit: 'Quantity unit *',
+    unitG: 'g (grams)',
+    unitKg: 'kg (kilograms)',
+    unitMl: 'ml (millilitres)',
+    unitL: 'L (litres)',
+    unitPcs: 'pcs (pieces)',
+    store: 'Store',
+    storePlaceholder: 'e.g. Corner Market',
+    dateLabel: 'Date *',
+    savePurchase: 'Save purchase',
+    futureDateError: 'That date is in the future. PriceMemory records purchases you have already made — check the year.',
+    formError: 'Please fill in product name, a price above 0, a quantity above 0 with its unit, and a valid date.',
+    saved: 'Saved {name} — {price} for {amount}.',
+    basketHeading: 'Your basket inflation',
+    basketExplain: 'A fixed basket of one standard unit (1 kg, 1 L, or 1 piece) of each product, priced at its earliest vs. latest unit price. Tick “In basket” on products to choose your own basket; with nothing ticked, every product bought at least twice is used.',
+    basketAutoBtn: 'Use automatic basket',
+    basketWhyDimension: 'The products available so far changed quantity type (for example grams to millilitres), so their earliest and latest unit prices cannot be compared.',
+    basketWhySelected: 'Your selected basket products need at least two purchases each before inflation can be computed.',
+    basketWhyAuto: 'Add at least two purchases of the same product and your basket inflation will appear here.',
+    basketHeadline: 'Basket inflation:',
+    basketSummary: 'The same fixed basket cost {earliest} at earliest unit prices and {latest} at latest unit prices — {mode}.',
+    basketModeSelectedOne: 'your selected basket ({count} product)',
+    basketModeSelectedMany: 'your selected basket ({count} products)',
+    basketModeAutoOne: 'automatic basket ({count} product bought at least twice)',
+    basketModeAutoMany: 'automatic basket ({count} products bought at least twice)',
+    tableProduct: 'Product',
+    tableEarliest: 'Earliest',
+    tableLatest: 'Latest',
+    tableChange: 'Change',
+    excludedNote: 'Excluded from this basket: {parts}.',
+    excludedSingle: '{count} with only one purchase recorded',
+    excludedMismatch: '{count} whose quantity type changed (earliest vs. latest not comparable)',
+    productsHeading: 'Products',
+    searchLabel: 'Search products',
+    searchPlaceholder: 'Search name, brand, or store…',
+    sortLabel: 'Sort by',
+    sortRecent: 'Most recent',
+    sortIncrease: 'Biggest unit-price increase',
+    sortDecrease: 'Biggest unit-price decrease',
+    sortName: 'Name (A–Z)',
+    emptyState: 'No purchases yet. Add your first purchase above, or load the clearly labelled demo data below to explore.',
+    noResults: 'No products match your search.',
+    dataHeading: 'Your data',
+    dataExplain: 'Everything is stored only in this browser on this device (localStorage). Nothing is sent anywhere. Export a backup before clearing browser data.',
+    exportBtn: 'Export JSON',
+    importBtn: 'Import JSON',
+    sampleBtn: 'Load demo data',
+    clearBtn: 'Clear all data',
+    demoNote: 'Demo data is fictional sample purchases, added only when you press the button. You can delete them like any other entry, or clear all data.',
+    footer: 'PriceMemory · On-device only · Works offline after first load · No accounts, no store APIs, no tracking.',
+    storageWarning: 'Shown here, but NOT saved: browser storage is unavailable or full. Export a JSON backup now so you do not lose this data.',
+    shrinkTitle: '⚠ Shrinkflation alert',
+    shrinkBody: '({date}): package shrank from {previousAmount} to {amount} ({sizeChange}) {pricePhrase}. Unit price: {previousUnitPrice} → {unitPrice} ({unitPriceChange}).',
+    shrinkPriceRose: 'while the price rose from {previousPrice} to {price}',
+    shrinkPriceStayed: 'while the price stayed {price}',
+    firstPurchase: 'First recorded purchase',
+    notComparable: 'Unit price not comparable with the previous purchase (quantity type changed)',
+    changeVsPrevious: 'unit price vs previous purchase',
+    latestLine: 'Latest: {amount} · {date}',
+    chartHeading: 'Unit price over time',
+    chartCaptionAll: '{count} purchases · standard unit price per {per}',
+    chartCaptionSome: '{count} of {total} purchases (same quantity type as the latest) · standard unit price per {per}',
+    chartAria: 'Unit price of {name} over time, from {from} per {per} on {fromDate} to {to} per {per} on {toDate}.',
+    chartMax: 'max {value}',
+    chartMin: 'min {value}',
+    inBasket: 'In basket',
+    hideHistory: 'Hide history',
+    showHistory: 'History ({count})',
+    deleteProduct: 'Delete product',
+    historyHeading: 'Purchase history',
+    deleteEntry: 'Delete',
+    deleteEntryAria: 'Delete purchase of {name} on {date}',
+    deleteEntryConfirm: 'Delete this purchase of {name} on {date}?',
+    purchaseDeleted: 'Purchase deleted.',
+    deleteProductConfirm: 'Delete {name} and all {count} purchase(s)?',
+    productDeleted: '{name} deleted.',
+    basketUpdated: 'Basket updated: {count} product(s) selected.',
+    basketCleared: 'Basket selection cleared; using the automatic basket.',
+    basketAutoMsg: 'Using the automatic basket (products bought at least twice).',
+    exported: 'Exported {count} purchase(s) as JSON.',
+    importTooLarge: 'Import failed: that file is larger than 10 MB, far bigger than a PriceMemory backup should be.',
+    importTooMany: 'Import failed: that file contains more than {max} purchases.',
+    importComplete: 'Import complete: {added} purchase(s) added, {skipped} skipped (invalid or already present).',
+    importInvalid: 'Import failed: that file is not a valid PriceMemory JSON export.',
+    demoAlready: 'Demo data is already loaded.',
+    demoLoaded: 'Demo data loaded: {count} fictional sample purchases added. Delete them any time.',
+    noDataToClear: 'There is no data to clear.',
+    clearConfirm: 'Delete ALL {count} purchase(s), your basket selection, and your currency setting from this device? Your language choice is kept. This cannot be undone. Export first if you want a backup.',
+    cleared: 'All data cleared from this device.',
+    clearedStorageFail: 'Data cleared here, but browser storage could not be updated; it may reappear on reload.'
+  },
+  fa: {
+    metaTitle: 'PriceMemory — حافظهٔ شخصی قیمت‌های شما',
+    metaDescription: 'PriceMemory — قیمت کالاها را در طول زمان ثبت کنید، قیمت واحد را مقایسه کنید، کوچک‌شدن بسته‌ها را ببینید و تورم سبد شخصی‌تان را دنبال کنید. همهٔ داده‌ها روی دستگاه شما می‌ماند.',
+    skipLink: 'پرش به محتوای اصلی',
+    tagline: 'به یاد بیاورید هر چیز قبلاً چقدر می‌ارزید.',
+    languageLabel: 'زبان',
+    languageAria: 'زبان رابط کاربری',
+    languageSet: 'زبان رابط فارسی شد.',
+    currencyLabel: 'ارز',
+    currencyAria: 'نماد یا کد ارز',
+    currencySet: 'ارز روی {currency} تنظیم شد.',
+    installBtn: 'نصب برنامه',
+    installHint: 'برای نصب: منوی مرورگر را باز کنید و «افزودن به صفحهٔ اصلی» یا «نصب برنامه» را انتخاب کنید. بعد از آن PriceMemory آفلاین و مثل یک برنامهٔ بومی کار می‌کند.',
+    installed: 'PriceMemory نصب شد. حالا آفلاین هم کار می‌کند.',
+    statsAria: 'خلاصه',
+    statProducts: 'محصول‌ها',
+    statPurchases: 'خریدها',
+    statBasket: 'تورم سبد',
+    statShrink: 'هشدارهای کوچک‌شدن بسته',
+    addHeading: 'افزودن خرید',
+    productName: 'نام محصول *',
+    productNamePlaceholder: 'مثلاً دانهٔ قهوه',
+    brand: 'برند',
+    brandPlaceholder: 'مثلاً آکمه',
+    optional: '(اختیاری)',
+    pricePaid: 'قیمت پرداختی *',
+    pricePlaceholder: '۸٫۹۹',
+    quantityAmount: 'مقدار *',
+    amountPlaceholder: '۵۰۰',
+    quantityUnit: 'واحد مقدار *',
+    unitG: 'گرم',
+    unitKg: 'کیلوگرم',
+    unitMl: 'میلی‌لیتر',
+    unitL: 'لیتر',
+    unitPcs: 'عدد',
+    store: 'فروشگاه',
+    storePlaceholder: 'مثلاً فروشگاه سر کوچه',
+    dateLabel: 'تاریخ *',
+    savePurchase: 'ثبت خرید',
+    futureDateError: 'این تاریخ در آینده است. PriceMemory خریدهایی را ثبت می‌کند که انجام داده‌اید؛ سال را بررسی کنید.',
+    formError: 'نام محصول، قیمتی بیشتر از صفر، مقداری بیشتر از صفر همراه با واحدش و تاریخی معتبر وارد کنید.',
+    saved: '{name} ثبت شد — {price} برای {amount}.',
+    basketHeading: 'تورم سبد شما',
+    basketExplain: 'سبدی ثابت از یک واحد استاندارد (۱ کیلوگرم، ۱ لیتر یا ۱ عدد) از هر محصول، با قیمت واحدِ نخستین خرید در برابر تازه‌ترین خرید. برای انتخاب سبد خودتان، روی محصول‌ها گزینهٔ «در سبد» را بزنید؛ اگر هیچ‌کدام انتخاب نشده باشد، همهٔ محصول‌هایی که دست‌کم دو بار خریده شده‌اند به کار می‌روند.',
+    basketAutoBtn: 'استفاده از سبد خودکار',
+    basketWhyDimension: 'محصول‌های موجود تاکنون نوع مقدارشان عوض شده است (مثلاً از گرم به میلی‌لیتر)، پس قیمت واحد نخستین و تازه‌ترین خریدشان قابل مقایسه نیست.',
+    basketWhySelected: 'محصول‌های انتخاب‌شده برای سبد، پیش از محاسبهٔ تورم، هرکدام به دست‌کم دو خرید نیاز دارند.',
+    basketWhyAuto: 'دست‌کم دو خرید از یک محصول ثبت کنید تا تورم سبدتان اینجا نمایش داده شود.',
+    basketHeadline: 'تورم سبد:',
+    basketSummary: 'همان سبد ثابت با قیمت‌های واحد نخستین {earliest} و با قیمت‌های واحد تازه‌ترین {latest} هزینه دارد — {mode}.',
+    basketModeSelectedOne: 'سبد انتخابی شما ({count} محصول)',
+    basketModeSelectedMany: 'سبد انتخابی شما ({count} محصول)',
+    basketModeAutoOne: 'سبد خودکار ({count} محصول که دست‌کم دو بار خریده شده است)',
+    basketModeAutoMany: 'سبد خودکار ({count} محصول که دست‌کم دو بار خریده شده‌اند)',
+    tableProduct: 'محصول',
+    tableEarliest: 'نخستین',
+    tableLatest: 'تازه‌ترین',
+    tableChange: 'تغییر',
+    excludedNote: 'از این سبد کنار گذاشته شد: {parts}.',
+    excludedSingle: '{count} محصول با فقط یک خرید ثبت‌شده',
+    excludedMismatch: '{count} محصول که نوع مقدارشان عوض شده است (نخستین و تازه‌ترین قابل مقایسه نیستند)',
+    productsHeading: 'محصول‌ها',
+    searchLabel: 'جست‌وجوی محصول‌ها',
+    searchPlaceholder: 'نام، برند یا فروشگاه را جست‌وجو کنید…',
+    sortLabel: 'مرتب‌سازی بر اساس',
+    sortRecent: 'تازه‌ترین',
+    sortIncrease: 'بیشترین افزایش قیمت واحد',
+    sortDecrease: 'بیشترین کاهش قیمت واحد',
+    sortName: 'نام (الف تا ی)',
+    emptyState: 'هنوز خریدی ثبت نشده است. نخستین خریدتان را بالا اضافه کنید، یا برای آشنایی دادهٔ نمایشیِ مشخص‌شده در پایین را بارگذاری کنید.',
+    noResults: 'هیچ محصولی با جست‌وجوی شما هم‌خوان نیست.',
+    dataHeading: 'داده‌های شما',
+    dataExplain: 'همه‌چیز فقط در همین مرورگر و روی همین دستگاه ذخیره می‌شود. هیچ داده‌ای به جایی فرستاده نمی‌شود. پیش از پاک‌کردن داده‌های مرورگر، یک نسخهٔ پشتیبان خروجی بگیرید.',
+    exportBtn: 'خروجی JSON',
+    importBtn: 'وارد کردن JSON',
+    sampleBtn: 'بارگذاری دادهٔ نمایشی',
+    clearBtn: 'پاک‌کردن همهٔ داده‌ها',
+    demoNote: 'دادهٔ نمایشی خریدهای نمونهٔ ساختگی است و فقط وقتی دکمه را می‌زنید افزوده می‌شود. می‌توانید آن‌ها را مثل هر ثبت دیگری حذف کنید، یا همهٔ داده‌ها را پاک کنید.',
+    footer: 'PriceMemory · فقط روی دستگاه · پس از نخستین بارگذاری آفلاین کار می‌کند · بدون حساب کاربری، بدون واسط برنامه‌نویسی فروشگاه، بدون ردیابی.',
+    storageWarning: 'اینجا نمایش داده شد، اما ذخیره نشد: حافظهٔ مرورگر در دسترس نیست یا پر است. همین حالا یک نسخهٔ پشتیبان JSON خروجی بگیرید تا این داده‌ها را از دست ندهید.',
+    shrinkTitle: '⚠ هشدار کوچک‌شدن بسته',
+    shrinkBody: '({date}): بسته از {previousAmount} به {amount} کوچک شد ({sizeChange})، {pricePhrase}. قیمت واحد: {previousUnitPrice} ← {unitPrice} ({unitPriceChange}).',
+    shrinkPriceRose: 'درحالی‌که قیمت از {previousPrice} به {price} افزایش یافت',
+    shrinkPriceStayed: 'درحالی‌که قیمت همان {price} ماند',
+    firstPurchase: 'نخستین خرید ثبت‌شده',
+    notComparable: 'قیمت واحد با خرید قبلی قابل مقایسه نیست (نوع مقدار عوض شده است)',
+    changeVsPrevious: 'قیمت واحد نسبت به خرید قبلی',
+    latestLine: 'تازه‌ترین: {amount} · {date}',
+    chartHeading: 'قیمت واحد در طول زمان',
+    chartCaptionAll: '{count} خرید · قیمت واحد استاندارد به ازای هر {per}',
+    chartCaptionSome: '{count} خرید از {total} خرید (با همان نوع مقدارِ تازه‌ترین خرید) · قیمت واحد استاندارد به ازای هر {per}',
+    chartAria: 'قیمت واحد {name} در طول زمان، از {from} به ازای هر {per} در {fromDate} تا {to} به ازای هر {per} در {toDate}.',
+    chartMax: 'بیشینه {value}',
+    chartMin: 'کمینه {value}',
+    inBasket: 'در سبد',
+    hideHistory: 'پنهان‌کردن سابقه',
+    showHistory: 'سابقه ({count})',
+    deleteProduct: 'حذف محصول',
+    historyHeading: 'سابقهٔ خرید',
+    deleteEntry: 'حذف',
+    deleteEntryAria: 'حذف خرید {name} در {date}',
+    deleteEntryConfirm: 'این خرید {name} در {date} حذف شود؟',
+    purchaseDeleted: 'خرید حذف شد.',
+    deleteProductConfirm: '{name} و هر {count} خرید آن حذف شود؟',
+    productDeleted: '{name} حذف شد.',
+    basketUpdated: 'سبد به‌روز شد: {count} محصول انتخاب شده است.',
+    basketCleared: 'انتخاب سبد پاک شد؛ از سبد خودکار استفاده می‌شود.',
+    basketAutoMsg: 'از سبد خودکار استفاده می‌شود (محصول‌هایی که دست‌کم دو بار خریده شده‌اند).',
+    exported: '{count} خرید به صورت JSON خروجی گرفته شد.',
+    importTooLarge: 'وارد کردن ناموفق بود: این فایل از ۱۰ مگابایت بزرگ‌تر است؛ بسیار بزرگ‌تر از آن‌که نسخهٔ پشتیبان PriceMemory باشد.',
+    importTooMany: 'وارد کردن ناموفق بود: این فایل بیش از {max} خرید دارد.',
+    importComplete: 'وارد کردن کامل شد: {added} خرید افزوده شد و {skipped} خرید رد شد (نامعتبر یا از پیش موجود).',
+    importInvalid: 'وارد کردن ناموفق بود: این فایل خروجی معتبر JSON از PriceMemory نیست.',
+    demoAlready: 'دادهٔ نمایشی از پیش بارگذاری شده است.',
+    demoLoaded: 'دادهٔ نمایشی بارگذاری شد: {count} خرید نمونهٔ ساختگی افزوده شد. هر وقت خواستید حذفشان کنید.',
+    noDataToClear: 'داده‌ای برای پاک‌کردن وجود ندارد.',
+    clearConfirm: 'همهٔ {count} خرید، انتخاب سبد و تنظیم ارز از این دستگاه حذف شود؟ انتخاب زبان شما نگه داشته می‌شود. این کار برگشت‌پذیر نیست. اگر نسخهٔ پشتیبان می‌خواهید، اول خروجی بگیرید.',
+    cleared: 'همهٔ داده‌ها از این دستگاه پاک شد.',
+    clearedStorageFail: 'داده‌ها اینجا پاک شد، اما حافظهٔ مرورگر به‌روز نشد؛ ممکن است پس از بارگذاری دوباره برگردند.'
+  }
+};
+
+/** Localized unit / per-unit labels. Storage always keeps g/kg/ml/L/pcs. */
+var UNIT_LABELS = {
+  en: { g: 'g', kg: 'kg', ml: 'ml', L: 'L', pcs: 'pcs', pc: 'pc', '100 g': '100 g', '100 ml': '100 ml' },
+  fa: { g: 'گرم', kg: 'کیلوگرم', ml: 'میلی‌لیتر', L: 'لیتر', pcs: 'عدد', pc: 'عدد', '100 g': '۱۰۰ گرم', '100 ml': '۱۰۰ میلی‌لیتر' }
+};
+
+function normalizeLanguage(value) {
+  return SUPPORTED_LANGUAGES.indexOf(value) !== -1 ? value : null;
+}
+
+/** Stored choice wins; otherwise fa* browser language -> Persian, else English. */
+function detectLanguage(stored, navigatorLanguage) {
+  var saved = normalizeLanguage(stored);
+  if (saved) return saved;
+  return /^fa($|[-_])/i.test(String(navigatorLanguage || '')) ? 'fa' : 'en';
+}
+
+function translate(lang, key, params) {
+  var dict = I18N[normalizeLanguage(lang) || 'en'];
+  var text = dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+  if (params) {
+    Object.keys(params).forEach(function (name) {
+      text = text.split('{' + name + '}').join(String(params[name]));
+    });
+  }
+  return text;
+}
+
+function unitLabel(unit, lang) {
+  var dict = UNIT_LABELS[normalizeLanguage(lang) || 'en'];
+  return dict[unit] !== undefined ? dict[unit] : String(unit == null ? '' : unit);
+}
+
 function isFiniteNumber(v) { return typeof v === 'number' && isFinite(v); }
 
 var MAX_PRICE = 1e12;
@@ -217,7 +501,7 @@ function groupProducts(entries) {
  * Products with a single purchase cannot show change and are excluded
  * (reported in `excluded`).
  */
-function basketInflation(entries, selectedKeys) {
+function basketInflation(entries, selectedKeys, locale) {
   var groups = groupProducts(entries);
   var selected = Array.isArray(selectedKeys) ? selectedKeys.filter(Boolean) : [];
   var mode = selected.length > 0 ? 'selected' : 'auto';
@@ -259,7 +543,7 @@ function basketInflation(entries, selectedKeys) {
     });
   });
 
-  items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+  items.sort(function (a, b) { return a.name.localeCompare(b.name, locale || 'en'); });
   return {
     mode: mode,
     items: items,
@@ -282,14 +566,15 @@ function filterProducts(groups, query) {
   });
 }
 
-function sortProducts(groups, mode) {
+function sortProducts(groups, mode, locale) {
   var list = groups.slice();
+  var loc = locale || 'en';
   function byRecent(a, b) {
     var d = entryTime(b.latest) - entryTime(a.latest);
-    return d !== 0 ? d : a.name.localeCompare(b.name);
+    return d !== 0 ? d : a.name.localeCompare(b.name, loc);
   }
   if (mode === 'name') {
-    list.sort(function (a, b) { return a.name.localeCompare(b.name) || byRecent(a, b); });
+    list.sort(function (a, b) { return a.name.localeCompare(b.name, loc) || byRecent(a, b); });
   } else if (mode === 'increase' || mode === 'decrease') {
     var dir = mode === 'increase' ? -1 : 1;
     list.sort(function (a, b) {
@@ -387,9 +672,41 @@ function prepareImport(data, existingEntries, existingBasketKeys, idFactory, now
   };
 }
 
-function formatMoney(value, currency) {
+/** Persian display number (fa-IR digits/grouping/decimal), or null. */
+function faNumber(value, options) {
+  try {
+    return new Intl.NumberFormat('fa-IR', options || {}).format(value);
+  } catch (err) { return null; }
+}
+
+function formatCount(value, lang) {
+  if (!isFiniteNumber(value)) return '—';
+  if (normalizeLanguage(lang) === 'fa') {
+    var fa = faNumber(value, { maximumFractionDigits: 0 });
+    if (fa !== null) return fa;
+  }
+  return String(value);
+}
+
+/** Display date: Persian calendar in fa, ISO date unchanged in en. */
+function formatDate(isoDate, lang) {
+  if (!isValidISODate(isoDate)) return String(isoDate == null ? '' : isoDate);
+  if (normalizeLanguage(lang) !== 'fa') return isoDate;
+  var parts = isoDate.split('-');
+  var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  try {
+    return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(d);
+  } catch (err) { return isoDate; }
+}
+
+function formatMoney(value, currency, lang) {
   if (!isFiniteNumber(value)) return '—';
   var cur = sanitizeCurrency(currency) || '$';
+  if (normalizeLanguage(lang) === 'fa') {
+    var fa = faNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // Amount first, then the symbol/code: reads naturally right-to-left.
+    if (fa !== null) return fa + ' ' + cur;
+  }
   var sign = value < 0 ? '-' : '';
   var abs = Math.abs(value).toFixed(2);
   // Group thousands manually (deterministic, no locale surprises).
@@ -403,57 +720,95 @@ function formatMoney(value, currency) {
   return sign + cur + abs;
 }
 
-function formatPct(pct) {
+function formatPct(pct, lang) {
   if (!isFiniteNumber(pct)) return '—';
+  if (normalizeLanguage(lang) === 'fa') {
+    var fa = faNumber(Math.abs(pct), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    if (fa !== null) return (pct > 0 ? '+' : pct < 0 ? '\u2212' : '') + fa + '٪';
+  }
   var sign = pct > 0 ? '+' : '';
   if (Math.abs(pct) >= 10000) return sign + pct.toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%';
   return sign + pct.toFixed(1) + '%';
 }
 
-function formatAmount(amount, unit) {
-  if (!isFiniteNumber(amount)) return '? ' + unit;
+function formatAmount(amount, unit, lang) {
+  var label = unitLabel(unit, lang);
+  if (!isFiniteNumber(amount)) return '? ' + label;
   var rounded = Math.round(amount * 1000) / 1000;
   // Tiny amounts (e.g. 0.0004 g of saffron) must not display as "0 g".
-  var n = rounded === 0 && amount !== 0
-    ? String(parseFloat(amount.toPrecision(3)))
-    : String(rounded);
-  return n + ' ' + unit;
+  var numeric = rounded === 0 && amount !== 0
+    ? parseFloat(amount.toPrecision(3))
+    : rounded;
+  if (normalizeLanguage(lang) === 'fa') {
+    var fa = faNumber(numeric, { maximumFractionDigits: 10 });
+    if (fa !== null) return fa + ' ' + label;
+  }
+  return String(numeric) + ' ' + label;
 }
 
-/** Fictional demo purchases (clearly labelled in the UI), dated relative to today. */
-function makeSampleData(now) {
+/**
+ * Fictional demo purchases (clearly labelled in the UI), dated relative to
+ * today. Names are stored in the language active when the demo is loaded;
+ * demoDisplayText() re-labels them for display if the language later
+ * changes, without ever rewriting the stored entries.
+ */
+var DEMO_ROWS = [
+  // [product index, price, amount, unit, store index, days ago]
+  [0, 8.99, 500, 'g', 0, 180], [0, 9.49, 500, 'g', 0, 90], [0, 9.49, 450, 'g', 0, 7],
+  [1, 1.29, 1, 'L', 0, 180], [1, 1.39, 1, 'L', 0, 90], [1, 1.45, 1, 'L', 0, 7],
+  [2, 2.49, 1, 'kg', 1, 170], [2, 10.99, 5, 'kg', 1, 80], [2, 2.79, 1, 'kg', 0, 6],
+  [3, 3.60, 12, 'pcs', 0, 160], [3, 3.60, 10, 'pcs', 0, 60], [3, 4.20, 12, 'pcs', 0, 5],
+  [4, 9.99, 750, 'ml', 1, 175], [4, 11.49, 750, 'ml', 1, 20],
+  [5, 1.19, 500, 'g', 1, 150], [5, 1.09, 500, 'g', 1, 15]
+];
+var DEMO_TEXT = {
+  en: {
+    products: [['Coffee beans', 'Acme'], ['Milk', 'Meadow'], ['Rice', 'Golden'],
+               ['Eggs', 'Farm'], ['Olive oil', 'Verde'], ['Pasta', 'Roma']],
+    stores: ['Corner Market', 'Big Store']
+  },
+  fa: {
+    products: [['دانهٔ قهوه', 'آکمه'], ['شیر', 'مرتع'], ['برنج', 'طلایی'],
+               ['تخم‌مرغ', 'مزرعه'], ['روغن زیتون', 'ورده'], ['پاستا', 'روما']],
+    stores: ['فروشگاه سر کوچه', 'فروشگاه بزرگ']
+  }
+};
+
+function makeSampleData(now, lang) {
   var base = now instanceof Date ? now : new Date();
+  var text = DEMO_TEXT[normalizeLanguage(lang) || 'en'];
   function daysAgo(d) {
     var t = new Date(base.getFullYear(), base.getMonth(), base.getDate() - d);
     var m = String(t.getMonth() + 1).padStart(2, '0');
     var day = String(t.getDate()).padStart(2, '0');
     return t.getFullYear() + '-' + m + '-' + day;
   }
-  var rows = [
-    ['Coffee beans', 'Acme', 8.99, 500, 'g', 'Corner Market', 180],
-    ['Coffee beans', 'Acme', 9.49, 500, 'g', 'Corner Market', 90],
-    ['Coffee beans', 'Acme', 9.49, 450, 'g', 'Corner Market', 7],
-    ['Milk', 'Meadow', 1.29, 1, 'L', 'Corner Market', 180],
-    ['Milk', 'Meadow', 1.39, 1, 'L', 'Corner Market', 90],
-    ['Milk', 'Meadow', 1.45, 1, 'L', 'Corner Market', 7],
-    ['Rice', 'Golden', 2.49, 1, 'kg', 'Big Store', 170],
-    ['Rice', 'Golden', 10.99, 5, 'kg', 'Big Store', 80],
-    ['Rice', 'Golden', 2.79, 1, 'kg', 'Corner Market', 6],
-    ['Eggs', 'Farm', 3.60, 12, 'pcs', 'Corner Market', 160],
-    ['Eggs', 'Farm', 3.60, 10, 'pcs', 'Corner Market', 60],
-    ['Eggs', 'Farm', 4.20, 12, 'pcs', 'Corner Market', 5],
-    ['Olive oil', 'Verde', 9.99, 750, 'ml', 'Big Store', 175],
-    ['Olive oil', 'Verde', 11.49, 750, 'ml', 'Big Store', 20],
-    ['Pasta', 'Roma', 1.19, 500, 'g', 'Big Store', 150],
-    ['Pasta', 'Roma', 1.09, 500, 'g', 'Big Store', 15]
-  ];
-  return rows.map(function (r, i) {
+  return DEMO_ROWS.map(function (r, i) {
     return {
       id: 'demo-' + (i + 1),
-      name: r[0], brand: r[1], price: r[2], amount: r[3], unit: r[4],
-      store: r[5], date: daysAgo(r[6]), createdAt: i + 1
+      name: text.products[r[0]][0], brand: text.products[r[0]][1],
+      price: r[1], amount: r[2], unit: r[3],
+      store: text.stores[r[4]], date: daysAgo(r[5]), createdAt: i + 1
     };
   });
+}
+
+/**
+ * Display name/brand/store for a demo entry in `lang`, or null for real
+ * user entries (whose text is always shown exactly as entered).
+ */
+function demoDisplayText(entry, lang) {
+  if (!entry || typeof entry.id !== 'string') return null;
+  var m = /^demo-(\d+)$/.exec(entry.id);
+  if (!m) return null;
+  var row = DEMO_ROWS[Number(m[1]) - 1];
+  if (!row) return null;
+  var text = DEMO_TEXT[normalizeLanguage(lang) || 'en'];
+  return {
+    name: text.products[row[0]][0],
+    brand: text.products[row[0]][1],
+    store: text.stores[row[4]]
+  };
 }
 
 function escapeHtml(s) {
@@ -473,7 +828,7 @@ function chartPoints(group) {
 }
 
 /** Inline SVG line chart of a product's standard unit price over time. */
-function buildChartSVG(group, currency) {
+function buildChartSVG(group, currency, lang) {
   var points = chartPoints(group);
   if (points.length < 2) return '';
 
@@ -496,25 +851,32 @@ function buildChartSVG(group, currency) {
   }
 
   var coords = points.map(function (p, i) { return x(p, i).toFixed(1) + ',' + y(p.value).toFixed(1); });
+  var per = points[points.length - 1].per;
+  var perText = unitLabel(per, lang);
   var dots = points.map(function (p, i) {
     return '<circle cx="' + x(p, i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) +
-      '" r="3.5" fill="#14532d"><title>' + escapeHtml(p.date) + ': ' +
-      escapeHtml(formatMoney(p.value, currency)) + '/' + escapeHtml(p.per) + '</title></circle>';
+      '" r="3.5" fill="#14532d"><title>' + escapeHtml(formatDate(p.date, lang)) + ': ' +
+      escapeHtml(formatMoney(p.value, currency, lang)) + '/' + escapeHtml(unitLabel(p.per, lang)) + '</title></circle>';
   }).join('');
-  var per = points[points.length - 1].per;
-  var label = 'Unit price of ' + group.name + ' over time, from ' +
-    formatMoney(points[0].value, currency) + ' per ' + per + ' on ' + points[0].date +
-    ' to ' + formatMoney(points[points.length - 1].value, currency) + ' per ' + per +
-    ' on ' + points[points.length - 1].date + '.';
+  var label = translate(lang, 'chartAria', {
+    name: group.name,
+    from: formatMoney(points[0].value, currency, lang),
+    to: formatMoney(points[points.length - 1].value, currency, lang),
+    per: perText,
+    fromDate: formatDate(points[0].date, lang),
+    toDate: formatDate(points[points.length - 1].date, lang)
+  });
 
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(label) + '">' +
+  // direction="ltr": the time axis always runs left-to-right, even inside
+  // the right-to-left Persian layout, so geometry/labels never mirror.
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" direction="ltr" role="img" aria-label="' + escapeHtml(label) + '">' +
     '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#d7e0d2" stroke-width="1"/>' +
     '<polyline fill="none" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + coords.join(' ') + '"/>' +
     dots +
-    '<text x="' + padL + '" y="12" font-size="10" fill="#5b6b5e">max ' + escapeHtml(formatMoney(max, currency)) + '/' + escapeHtml(per) + '</text>' +
-    '<text x="' + (W - padR) + '" y="12" font-size="10" fill="#5b6b5e" text-anchor="end">min ' + escapeHtml(formatMoney(min, currency)) + '/' + escapeHtml(per) + '</text>' +
-    '<text x="' + padL + '" y="' + (H - 6) + '" font-size="10" fill="#5b6b5e">' + escapeHtml(points[0].date) + '</text>' +
-    '<text x="' + (W - padR) + '" y="' + (H - 6) + '" font-size="10" fill="#5b6b5e" text-anchor="end">' + escapeHtml(points[points.length - 1].date) + '</text>' +
+    '<text x="' + padL + '" y="12" font-size="10" fill="#5b6b5e">' + escapeHtml(translate(lang, 'chartMax', { value: formatMoney(max, currency, lang) + '/' + perText })) + '</text>' +
+    '<text x="' + (W - padR) + '" y="12" font-size="10" fill="#5b6b5e" text-anchor="end">' + escapeHtml(translate(lang, 'chartMin', { value: formatMoney(min, currency, lang) + '/' + perText })) + '</text>' +
+    '<text x="' + padL + '" y="' + (H - 6) + '" font-size="10" fill="#5b6b5e">' + escapeHtml(formatDate(points[0].date, lang)) + '</text>' +
+    '<text x="' + (W - padR) + '" y="' + (H - 6) + '" font-size="10" fill="#5b6b5e" text-anchor="end">' + escapeHtml(formatDate(points[points.length - 1].date, lang)) + '</text>' +
     '</svg>';
 }
 
@@ -526,6 +888,9 @@ if (typeof document !== 'undefined') {
   var ENTRIES_KEY = 'pricememory.entries.v1';
   var SETTINGS_KEY = 'pricememory.settings.v1';
   var BASKET_KEY = 'pricememory.basket.v1';
+  // Separate key: choosing a language never touches purchases, basket,
+  // or currency data, and clearing data keeps the language choice.
+  var LANGUAGE_KEY = 'pricememory.language.v1';
 
   var state = {
     entries: loadJSON(ENTRIES_KEY, []),
@@ -544,7 +909,7 @@ if (typeof document !== 'undefined') {
   state.basketKeys = pruneBasketKeys(state.entries, state.basketKeys);
 
   var els = {};
-  ['status', 'currency', 'install-btn', 'install-hint', 'stat-products', 'stat-purchases',
+  ['status', 'language', 'currency', 'install-btn', 'install-hint', 'stat-products', 'stat-purchases',
    'stat-basket', 'stat-shrink', 'add-form', 'form-error', 'basket-result', 'basket-auto',
    'search', 'sort', 'product-list', 'empty-state', 'no-results',
    'export-btn', 'import-file', 'sample-btn', 'clear-btn', 'f-date'
@@ -569,7 +934,7 @@ if (typeof document !== 'undefined') {
   /** Save, then announce success — or honestly warn that nothing was saved. */
   function persistAndAnnounce(successMsg) {
     if (saveAll()) announce(successMsg);
-    else announce('Shown here, but NOT saved: browser storage is unavailable or full. Export a JSON backup now so you do not lose this data.');
+    else announce(t('storageWarning'));
   }
   function makeId() {
     if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
@@ -577,6 +942,53 @@ if (typeof document !== 'undefined') {
   }
   function currency() { return state.settings.currency || '$'; }
   function announce(msg) { els.status.textContent = msg; }
+
+  /* --- language --- */
+  state.lang = detectLanguage(loadJSON(LANGUAGE_KEY, null), navigator.language);
+  function t(key, params) { return translate(state.lang, key, params); }
+  function money(v) { return formatMoney(v, currency(), state.lang); }
+  function pct(v) { return formatPct(v, state.lang); }
+  function amountText(a, u) { return formatAmount(a, u, state.lang); }
+  function dateText(d) { return formatDate(d, state.lang); }
+  function countText(n) { return formatCount(n, state.lang); }
+  function perText(per) { return unitLabel(per, state.lang); }
+
+  /** Demo entries are re-labelled for display; stored data is untouched. */
+  function displayEntry(entry) {
+    var demo = demoDisplayText(entry, state.lang);
+    if (!demo) return entry;
+    var copy = Object.assign({}, entry);
+    copy.name = demo.name; copy.brand = demo.brand; copy.store = demo.store;
+    return copy;
+  }
+  function displayGroup(group) {
+    var entries = group.entries.map(displayEntry);
+    var latest = entries[entries.length - 1];
+    return Object.assign({}, group, {
+      entries: entries, latest: latest,
+      name: latest.name, brand: latest.brand || ''
+    });
+  }
+
+  /** Apply lang/dir and every static string in the shell. */
+  function applyLanguage() {
+    var lang = state.lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.title = t('metaTitle');
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', t('metaDescription'));
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    if (els.language) els.language.value = lang;
+  }
   function todayISO() {
     var t = new Date();
     return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') +
@@ -593,49 +1005,58 @@ if (typeof document !== 'undefined') {
 
   function render() {
     var groups = groupProducts(state.entries);
-    var basket = basketInflation(state.entries, state.basketKeys);
+    var basket = basketInflation(state.entries, state.basketKeys, state.lang);
     var alertCount = groups.reduce(function (n, g) { return n + g.alerts.length; }, 0);
 
-    els['stat-products'].textContent = String(groups.length);
-    els['stat-purchases'].textContent = String(state.entries.length);
-    els['stat-shrink'].textContent = String(alertCount);
-    els['stat-basket'].textContent = basket.changePct === null ? '—' : formatPct(basket.changePct);
+    els['stat-products'].textContent = countText(groups.length);
+    els['stat-purchases'].textContent = countText(state.entries.length);
+    els['stat-shrink'].textContent = countText(alertCount);
+    els['stat-basket'].textContent = basket.changePct === null ? '—' : pct(basket.changePct);
     els['stat-basket'].className = 'stat-value ' + pctClass(basket.changePct);
 
-    renderBasket(basket);
+    renderBasket(basket, groups);
     renderList(groups);
   }
 
-  function renderBasket(basket) {
+  function renderBasket(basket, groups) {
     var box = els['basket-result'];
     if (basket.count === 0) {
       var why = basket.excludedDetails.some(function (d) { return d.reason === 'dimension-mismatch'; })
-        ? 'The products available so far changed quantity type (for example grams to millilitres), so their earliest and latest unit prices cannot be compared.'
-        : (basket.mode === 'selected'
-          ? 'Your selected basket products need at least two purchases each before inflation can be computed.'
-          : 'Add at least two purchases of the same product and your basket inflation will appear here.');
-      box.innerHTML = '<p class="muted">' + why + '</p>';
+        ? t('basketWhyDimension')
+        : (basket.mode === 'selected' ? t('basketWhySelected') : t('basketWhyAuto'));
+      box.innerHTML = '<p class="muted">' + escapeHtml(why) + '</p>';
       return;
     }
-    var modeLabel = basket.mode === 'selected'
-      ? 'your selected basket (' + basket.count + (basket.count === 1 ? ' product' : ' products') + ')'
-      : 'automatic basket (' + basket.count + (basket.count === 1 ? ' product' : ' products') + ' bought at least twice)';
-    var rows = basket.items.map(function (it) {
-      return '<tr><td dir="auto">' + escapeHtml(it.name) +
-        (it.brand ? ' <span class="muted">(' + escapeHtml(it.brand) + ')</span>' : '') +
-        '</td><td class="num">' + escapeHtml(formatMoney(it.earliestUnitPrice, currency())) + '/' + escapeHtml(it.per) +
-        '</td><td class="num">' + escapeHtml(formatMoney(it.latestUnitPrice, currency())) + '/' + escapeHtml(it.per) +
-        '</td><td class="num ' + pctClass(it.changePct) + '">' + arrow(it.changePct) + ' ' + formatPct(it.changePct) + '</td></tr>';
+    var modeKey = basket.mode === 'selected'
+      ? (basket.count === 1 ? 'basketModeSelectedOne' : 'basketModeSelectedMany')
+      : (basket.count === 1 ? 'basketModeAutoOne' : 'basketModeAutoMany');
+    var modeLabel = t(modeKey, { count: countText(basket.count) });
+    var displayByKey = {};
+    (groups || []).forEach(function (g) { displayByKey[g.key] = displayGroup(g); });
+    var sortedItems = basket.items.slice().sort(function (a, b) {
+      var an = (displayByKey[a.key] || a).name;
+      var bn = (displayByKey[b.key] || b).name;
+      return an.localeCompare(bn, state.lang);
+    });
+    var rows = sortedItems.map(function (it) {
+      var shown = displayByKey[it.key] || it;
+      return '<tr><td dir="auto">' + escapeHtml(shown.name) +
+        (shown.brand ? ' <span class="muted">(' + escapeHtml(shown.brand) + ')</span>' : '') +
+        '</td><td class="num">' + escapeHtml(money(it.earliestUnitPrice)) + '/' + escapeHtml(perText(it.per)) +
+        '</td><td class="num">' + escapeHtml(money(it.latestUnitPrice)) + '/' + escapeHtml(perText(it.per)) +
+        '</td><td class="num ' + pctClass(it.changePct) + '">' + arrow(it.changePct) + ' ' + escapeHtml(pct(it.changePct)) + '</td></tr>';
     }).join('');
     box.innerHTML =
-      '<p class="basket-headline">Basket inflation: <strong class="' + pctClass(basket.changePct) + '">' +
-      arrow(basket.changePct) + ' ' + formatPct(basket.changePct) + '</strong></p>' +
-      '<p class="muted">The same fixed basket cost ' + escapeHtml(formatMoney(basket.earliestTotal, currency())) +
-      ' at earliest unit prices and ' + escapeHtml(formatMoney(basket.latestTotal, currency())) +
-      ' at latest unit prices — ' + escapeHtml(modeLabel) + '.</p>' +
-      '<div class="table-wrap"><table class="basket-table"><thead><tr><th scope="col">Product</th>' +
-      '<th scope="col" class="num">Earliest</th><th scope="col" class="num">Latest</th>' +
-      '<th scope="col" class="num">Change</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="basket-headline">' + escapeHtml(t('basketHeadline')) + ' <strong class="' + pctClass(basket.changePct) + '">' +
+      arrow(basket.changePct) + ' ' + escapeHtml(pct(basket.changePct)) + '</strong></p>' +
+      '<p class="muted">' + escapeHtml(t('basketSummary', {
+        earliest: money(basket.earliestTotal),
+        latest: money(basket.latestTotal),
+        mode: modeLabel
+      })) + '</p>' +
+      '<div class="table-wrap"><table class="basket-table"><thead><tr><th scope="col">' + escapeHtml(t('tableProduct')) + '</th>' +
+      '<th scope="col" class="num">' + escapeHtml(t('tableEarliest')) + '</th><th scope="col" class="num">' + escapeHtml(t('tableLatest')) + '</th>' +
+      '<th scope="col" class="num">' + escapeHtml(t('tableChange')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       excludedNote(basket);
   }
 
@@ -644,26 +1065,28 @@ if (typeof document !== 'undefined') {
     var single = basket.excludedDetails.filter(function (d) { return d.reason === 'single-purchase'; }).length;
     var mismatch = basket.excludedDetails.length - single;
     var parts = [];
-    if (single) parts.push(single + ' with only one purchase recorded');
-    if (mismatch) parts.push(mismatch + ' whose quantity type changed (earliest vs. latest not comparable)');
-    return '<p class="muted small">Excluded from this basket: ' + parts.join('; ') + '.</p>';
+    if (single) parts.push(t('excludedSingle', { count: countText(single) }));
+    if (mismatch) parts.push(t('excludedMismatch', { count: countText(mismatch) }));
+    return '<p class="muted small">' + escapeHtml(t('excludedNote', { parts: parts.join(state.lang === 'fa' ? '؛ ' : '; ') })) + '</p>';
   }
 
   function shrinkAlertHtml(alert) {
     var pricePhrase = alert.price > alert.previousPrice
-      ? 'while the price rose from ' + formatMoney(alert.previousPrice, currency()) +
-        ' to ' + formatMoney(alert.price, currency())
-      : 'while the price stayed ' + formatMoney(alert.price, currency());
+      ? t('shrinkPriceRose', { previousPrice: money(alert.previousPrice), price: money(alert.price) })
+      : t('shrinkPriceStayed', { price: money(alert.price) });
     // No role="alert": the list re-renders on every search keystroke, and a
     // live region here would re-announce every historical alert each time.
-    return '<div class="shrink-alert"><strong>⚠ Shrinkflation alert</strong> (' +
-      escapeHtml(alert.date) + '): package shrank from ' +
-      escapeHtml(formatAmount(alert.previousAmount, alert.previousUnit)) + ' to ' +
-      escapeHtml(formatAmount(alert.amount, alert.unit)) + ' (' + formatPct(alert.sizeChangePct) + ') ' +
-      escapeHtml(pricePhrase) + '. Unit price: ' +
-      escapeHtml(formatMoney(alert.previousUnitPrice, currency())) + '/' + escapeHtml(alert.per) + ' → ' +
-      escapeHtml(formatMoney(alert.unitPrice, currency())) + '/' + escapeHtml(alert.per) +
-      ' (' + formatPct(alert.unitPriceChangePct) + ').</div>';
+    return '<div class="shrink-alert"><strong>' + escapeHtml(t('shrinkTitle')) + '</strong> ' +
+      escapeHtml(t('shrinkBody', {
+        date: dateText(alert.date),
+        previousAmount: amountText(alert.previousAmount, alert.previousUnit),
+        amount: amountText(alert.amount, alert.unit),
+        sizeChange: pct(alert.sizeChangePct),
+        pricePhrase: pricePhrase,
+        previousUnitPrice: money(alert.previousUnitPrice) + '/' + perText(alert.per),
+        unitPrice: money(alert.unitPrice) + '/' + perText(alert.per),
+        unitPriceChange: pct(alert.unitPriceChangePct)
+      })) + '</div>';
   }
 
   function productHtml(g) {
@@ -672,65 +1095,67 @@ if (typeof document !== 'undefined') {
     var per100 = pricePer100(latest);
     var changeHtml;
     if (g.changePct === null) {
-      changeHtml = '<div class="change flat">' + (g.entries.length < 2
-        ? 'First recorded purchase'
-        : 'Unit price not comparable with the previous purchase (quantity type changed)') + '</div>';
+      changeHtml = '<div class="change flat">' + escapeHtml(g.entries.length < 2
+        ? t('firstPurchase')
+        : t('notComparable')) + '</div>';
     } else {
       changeHtml = '<div class="change ' + pctClass(g.changePct) + '">' + arrow(g.changePct) + ' ' +
-        formatPct(g.changePct) + ' <span class="vs">unit price vs previous purchase</span></div>';
+        escapeHtml(pct(g.changePct)) + ' <span class="vs">' + escapeHtml(t('changeVsPrevious')) + '</span></div>';
     }
     var expanded = state.expanded.has(g.key);
     var historyRows = g.entries.slice().reverse().map(function (e) {
       var u = standardUnitPrice(e);
-      return '<li><span class="h-date">' + escapeHtml(e.date) + '</span>' +
-        '<strong>' + escapeHtml(formatMoney(e.price, currency())) + '</strong>' +
-        '<span>' + escapeHtml(formatAmount(e.amount, e.unit)) + '</span>' +
-        (u ? '<span class="h-unit">' + escapeHtml(formatMoney(u.value, currency())) + '/' + escapeHtml(u.per) + '</span>' : '') +
+      return '<li><span class="h-date">' + escapeHtml(dateText(e.date)) + '</span>' +
+        '<strong>' + escapeHtml(money(e.price)) + '</strong>' +
+        '<span>' + escapeHtml(amountText(e.amount, e.unit)) + '</span>' +
+        (u ? '<span class="h-unit">' + escapeHtml(money(u.value)) + '/' + escapeHtml(perText(u.per)) + '</span>' : '') +
         (e.store ? '<span class="h-store" dir="auto">' + escapeHtml(e.store) + '</span>' : '') +
         '<button type="button" class="link-btn danger-link" data-action="delete-entry" data-id="' +
-        escapeHtml(e.id) + '" aria-label="Delete purchase of ' + escapeHtml(g.name) + ' on ' + escapeHtml(e.date) + '">Delete</button></li>';
+        escapeHtml(e.id) + '" aria-label="' + escapeHtml(t('deleteEntryAria', { name: g.name, date: dateText(e.date) })) + '">' +
+        escapeHtml(t('deleteEntry')) + '</button></li>';
     }).join('');
-    var chart = buildChartSVG(g, currency());
+    var chart = buildChartSVG(g, currency(), state.lang);
     var chartCount = chartPoints(g).length;
 
     return '<article class="product">' +
       '<div class="product-top"><div>' +
         '<h3 dir="auto">' + escapeHtml(g.name) + '</h3>' +
         (g.brand ? '<p class="brand-line" dir="auto">' + escapeHtml(g.brand) + '</p>' : '') +
-        '<p class="brand-line">Latest: ' + escapeHtml(formatAmount(latest.amount, latest.unit)) +
-        ' · ' + escapeHtml(latest.date) +
+        '<p class="brand-line">' + escapeHtml(t('latestLine', {
+          amount: amountText(latest.amount, latest.unit), date: dateText(latest.date)
+        })) +
         (latest.store ? ' · <span dir="auto">' + escapeHtml(latest.store) + '</span>' : '') + '</p>' +
       '</div><div class="price-block">' +
-        '<div class="latest-price">' + escapeHtml(formatMoney(latest.price, currency())) + '</div>' +
-        (unit ? '<div class="unit-price">' + escapeHtml(formatMoney(unit.value, currency())) + ' / ' + escapeHtml(unit.per) +
+        '<div class="latest-price">' + escapeHtml(money(latest.price)) + '</div>' +
+        (unit ? '<div class="unit-price">' + escapeHtml(money(unit.value)) + ' / ' + escapeHtml(perText(unit.per)) +
           (per100 && per100.per !== unit.per && per100.per !== 'pc'
-            ? ' · ' + escapeHtml(formatMoney(per100.value, currency())) + ' / ' + escapeHtml(per100.per) : '') +
+            ? ' · ' + escapeHtml(money(per100.value)) + ' / ' + escapeHtml(perText(per100.per)) : '') +
           '</div>' : '') +
       '</div></div>' +
       changeHtml +
       g.alerts.map(shrinkAlertHtml).join('') +
-      (chart ? '<div class="chart-wrap"><h4>Unit price over time</h4>' + chart +
-        '<p class="chart-caption">' + (chartCount === g.entries.length
-          ? g.entries.length + ' purchases'
-          : chartCount + ' of ' + g.entries.length + ' purchases (same quantity type as the latest)') +
-        ' · standard unit price per ' + escapeHtml(unit ? unit.per : '') + '</p></div>' : '') +
+      (chart ? '<div class="chart-wrap"><h4>' + escapeHtml(t('chartHeading')) + '</h4>' + chart +
+        '<p class="chart-caption">' + escapeHtml(chartCount === g.entries.length
+          ? t('chartCaptionAll', { count: countText(g.entries.length), per: perText(unit ? unit.per : '') })
+          : t('chartCaptionSome', { count: countText(chartCount), total: countText(g.entries.length), per: perText(unit ? unit.per : '') })) +
+        '</p></div>' : '') +
       '<div class="product-actions">' +
         '<label class="basket-check"><input type="checkbox" data-action="basket" data-key="' +
           escapeHtml(g.key) + '"' + (state.basketKeys.indexOf(g.key) !== -1 ? ' checked' : '') +
-          '> In basket</label>' +
+          '> ' + escapeHtml(t('inBasket')) + '</label>' +
         '<button type="button" class="link-btn" data-action="toggle-history" data-key="' + escapeHtml(g.key) +
-          '" aria-expanded="' + expanded + '">' + (expanded ? 'Hide history' : 'History (' + g.entries.length + ')') + '</button>' +
+          '" aria-expanded="' + expanded + '">' + escapeHtml(expanded ? t('hideHistory') : t('showHistory', { count: countText(g.entries.length) })) + '</button>' +
         '<span class="spacer"></span>' +
         '<button type="button" class="link-btn danger-link" data-action="delete-product" data-key="' +
-          escapeHtml(g.key) + '">Delete product</button>' +
+          escapeHtml(g.key) + '">' + escapeHtml(t('deleteProduct')) + '</button>' +
       '</div>' +
-      (expanded ? '<div class="history"><h4>Purchase history</h4><ul>' + historyRows + '</ul></div>' : '') +
+      (expanded ? '<div class="history"><h4>' + escapeHtml(t('historyHeading')) + '</h4><ul>' + historyRows + '</ul></div>' : '') +
       '</article>';
   }
 
   function renderList(groups) {
-    groups = groups || groupProducts(state.entries);
-    var visible = sortProducts(filterProducts(groups, els.search.value), els.sort.value);
+    groups = (groups || groupProducts(state.entries)).map(displayGroup);
+    var visible = sortProducts(filterProducts(groups, els.search.value), els.sort.value, state.lang);
     els['product-list'].innerHTML = visible.map(productHtml).join('');
     els['empty-state'].hidden = state.entries.length !== 0;
     els['no-results'].hidden = !(state.entries.length > 0 && visible.length === 0);
@@ -756,17 +1181,28 @@ if (typeof document !== 'undefined') {
   els['f-date'].value = todayISO();
   els['f-date'].max = todayISO();
   ensureCurrencyOption();
+  applyLanguage();
+  els.language.addEventListener('change', function () {
+    var next = normalizeLanguage(els.language.value);
+    if (!next) { els.language.value = state.lang; return; }
+    state.lang = next;
+    // Only the language key is written; user data is not re-saved or moved.
+    saveJSON(LANGUAGE_KEY, next);
+    applyLanguage();
+    render();
+    announce(t('languageSet'));
+  });
   els.currency.addEventListener('change', function () {
     state.settings.currency = els.currency.value;
     render();
-    persistAndAnnounce('Currency set to ' + els.currency.value + '.');
+    persistAndAnnounce(t('currencySet', { currency: els.currency.value }));
   });
 
   els['add-form'].addEventListener('submit', function (ev) {
     ev.preventDefault();
     var fd = new FormData(els['add-form']);
     if (typeof fd.get('date') === 'string' && fd.get('date') > todayISO()) {
-      els['form-error'].textContent = 'That date is in the future. PriceMemory records purchases you have already made — check the year.';
+      els['form-error'].textContent = t('futureDateError');
       els['form-error'].hidden = false;
       return;
     }
@@ -776,7 +1212,7 @@ if (typeof document !== 'undefined') {
       date: fd.get('date')
     });
     if (!entry) {
-      els['form-error'].textContent = 'Please fill in product name, a price above 0, a quantity above 0 with its unit, and a valid date.';
+      els['form-error'].textContent = t('formError');
       els['form-error'].hidden = false;
       return;
     }
@@ -785,8 +1221,10 @@ if (typeof document !== 'undefined') {
     entry.createdAt = Date.now();
     state.entries.push(entry);
     render();
-    persistAndAnnounce('Saved ' + entry.name + ' — ' + formatMoney(entry.price, currency()) +
-      ' for ' + formatAmount(entry.amount, entry.unit) + '.');
+    persistAndAnnounce(t('saved', {
+      name: entry.name, price: money(entry.price),
+      amount: amountText(entry.amount, entry.unit)
+    }));
     ['f-name', 'f-brand', 'f-price', 'f-amount', 'f-store'].forEach(function (id) {
       document.getElementById(id).value = '';
     });
@@ -809,21 +1247,21 @@ if (typeof document !== 'undefined') {
     } else if (action === 'delete-entry') {
       var id = btn.getAttribute('data-id');
       var entry = state.entries.find(function (e) { return e.id === id; });
-      if (entry && window.confirm('Delete this purchase of ' + entry.name + ' on ' + entry.date + '?')) {
+      if (entry && window.confirm(t('deleteEntryConfirm', { name: displayEntry(entry).name, date: dateText(entry.date) }))) {
         state.entries = state.entries.filter(function (e) { return e.id !== id; });
         state.basketKeys = pruneBasketKeys(state.entries, state.basketKeys);
         render();
-        persistAndAnnounce('Purchase deleted.');
+        persistAndAnnounce(t('purchaseDeleted'));
         els.status.focus();
       }
     } else if (action === 'delete-product') {
       var pkey = btn.getAttribute('data-key');
       var group = groupProducts(state.entries).find(function (g) { return g.key === pkey; });
-      if (group && window.confirm('Delete ' + group.name + ' and all ' + group.entries.length + ' purchase(s)?')) {
+      if (group && window.confirm(t('deleteProductConfirm', { name: displayGroup(group).name, count: countText(group.entries.length) }))) {
         state.entries = state.entries.filter(function (e) { return productKey(e.name, e.brand) !== pkey; });
         state.basketKeys = pruneBasketKeys(state.entries, state.basketKeys);
         render();
-        persistAndAnnounce(group.name + ' deleted.');
+        persistAndAnnounce(t('productDeleted', { name: displayGroup(group).name }));
         els.status.focus();
       }
     }
@@ -841,20 +1279,21 @@ if (typeof document !== 'undefined') {
     render();
     refocus('[data-action="basket"][data-key="' + CSS.escape(key) + '"]');
     persistAndAnnounce(state.basketKeys.length
-      ? 'Basket updated: ' + state.basketKeys.length + ' product(s) selected.'
-      : 'Basket selection cleared; using the automatic basket.');
+      ? t('basketUpdated', { count: countText(state.basketKeys.length) })
+      : t('basketCleared'));
   });
 
   els['basket-auto'].addEventListener('click', function () {
     state.basketKeys = [];
     render();
-    persistAndAnnounce('Using the automatic basket (products bought at least twice).');
+    persistAndAnnounce(t('basketAutoMsg'));
   });
 
   els['export-btn'].addEventListener('click', function () {
     var payload = {
       app: 'PriceMemory', version: 1, exportedAt: new Date().toISOString(),
-      settings: state.settings, basketKeys: state.basketKeys, entries: state.entries
+      settings: state.settings, basketKeys: state.basketKeys, entries: state.entries,
+      language: state.lang
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
@@ -865,7 +1304,7 @@ if (typeof document !== 'undefined') {
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    announce('Exported ' + state.entries.length + ' purchase(s) as JSON.');
+    announce(t('exported', { count: countText(state.entries.length) }));
   });
 
   els['import-file'].addEventListener('change', function () {
@@ -873,14 +1312,14 @@ if (typeof document !== 'undefined') {
     els['import-file'].value = '';
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) {
-      announce('Import failed: that file is larger than 10 MB, far bigger than a PriceMemory backup should be.');
+      announce(t('importTooLarge'));
       return;
     }
     file.text().then(function (text) {
       var prepared = prepareImport(JSON.parse(text), state.entries, state.basketKeys, makeId, Date.now());
       if (!prepared) throw new Error('No entries array found.');
       if (prepared.error === 'too-many') {
-        announce('Import failed: that file contains more than ' + MAX_IMPORT_ENTRIES + ' purchases.');
+        announce(t('importTooMany', { max: countText(MAX_IMPORT_ENTRIES) }));
         return;
       }
       state.entries = state.entries.concat(prepared.entriesToAdd);
@@ -890,29 +1329,30 @@ if (typeof document !== 'undefined') {
         ensureCurrencyOption();
       }
       render();
-      persistAndAnnounce('Import complete: ' + prepared.added + ' purchase(s) added, ' +
-        prepared.skipped + ' skipped (invalid or already present).');
+      persistAndAnnounce(t('importComplete', {
+        added: countText(prepared.added), skipped: countText(prepared.skipped)
+      }));
     }).catch(function () {
-      announce('Import failed: that file is not a valid PriceMemory JSON export.');
+      announce(t('importInvalid'));
     });
   });
 
   els['sample-btn'].addEventListener('click', function () {
-    var demo = makeSampleData(new Date());
+    var demo = makeSampleData(new Date(), state.lang);
     var existingIds = new Set(state.entries.map(function (e) { return e.id; }));
     var fresh = demo.filter(function (e) { return !existingIds.has(e.id); });
     if (fresh.length === 0) {
-      announce('Demo data is already loaded.');
+      announce(t('demoAlready'));
       return;
     }
     state.entries = state.entries.concat(fresh);
     render();
-    persistAndAnnounce('Demo data loaded: ' + fresh.length + ' fictional sample purchases added. Delete them any time.');
+    persistAndAnnounce(t('demoLoaded', { count: countText(fresh.length) }));
   });
 
   els['clear-btn'].addEventListener('click', function () {
-    if (!state.entries.length && !state.basketKeys.length) { announce('There is no data to clear.'); return; }
-    if (window.confirm('Delete ALL ' + state.entries.length + ' purchase(s), your basket selection, and your currency setting from this device? This cannot be undone. Export first if you want a backup.')) {
+    if (!state.entries.length && !state.basketKeys.length) { announce(t('noDataToClear')); return; }
+    if (window.confirm(t('clearConfirm', { count: countText(state.entries.length) }))) {
       state.entries = [];
       state.basketKeys = [];
       state.settings = { currency: '$' };
@@ -923,9 +1363,7 @@ if (typeof document !== 'undefined') {
       });
       ensureCurrencyOption();
       render();
-      announce(removed
-        ? 'All data cleared from this device.'
-        : 'Data cleared here, but browser storage could not be updated; it may reappear on reload.');
+      announce(removed ? t('cleared') : t('clearedStorageFail'));
       els.status.focus();
     }
   });
@@ -949,7 +1387,7 @@ if (typeof document !== 'undefined') {
     if (!state.deferredInstall) return;
     state.deferredInstall.prompt();
     state.deferredInstall.userChoice.then(function (choice) {
-      if (choice.outcome === 'accepted') announce('PriceMemory installed. It now works offline.');
+      if (choice.outcome === 'accepted') announce(t('installed'));
       state.deferredInstall = null;
       els['install-btn'].hidden = true;
       if (!isStandalone && isMobileBrowser) els['install-hint'].hidden = false;
@@ -958,7 +1396,7 @@ if (typeof document !== 'undefined') {
   window.addEventListener('appinstalled', function () {
     els['install-btn'].hidden = true;
     els['install-hint'].hidden = true;
-    announce('PriceMemory installed. It now works offline.');
+    announce(t('installed'));
   });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
@@ -999,6 +1437,15 @@ if (typeof module !== 'undefined' && module.exports) {
     sanitizeCurrency: sanitizeCurrency,
     pruneBasketKeys: pruneBasketKeys,
     prepareImport: prepareImport,
+    I18N: I18N,
+    UNIT_LABELS: UNIT_LABELS,
+    translate: translate,
+    detectLanguage: detectLanguage,
+    normalizeLanguage: normalizeLanguage,
+    unitLabel: unitLabel,
+    formatCount: formatCount,
+    formatDate: formatDate,
+    demoDisplayText: demoDisplayText,
     MAX_IMPORT_ENTRIES: MAX_IMPORT_ENTRIES
   };
 }

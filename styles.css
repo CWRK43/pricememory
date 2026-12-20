@@ -34,15 +34,15 @@ body {
 
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   background: var(--accent);
   color: #fff;
   padding: 0.6rem 1rem;
   z-index: 20;
-  border-radius: 0 0 10px 0;
+  border-end-end-radius: 10px;
 }
-.skip-link:focus { left: 0; }
+.skip-link:focus { inset-inline-start: 0; }
 
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -209,9 +209,9 @@ button.danger { background: var(--red-bg); border-color: #fecaca; color: var(--r
 .table-wrap { overflow-x: auto; }
 .basket-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin-top: 0.6rem; }
 .basket-table td { overflow-wrap: anywhere; }
-.basket-table th, .basket-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); }
+.basket-table th, .basket-table td { text-align: start; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); }
 .basket-table th { color: var(--muted); font-weight: 600; }
-.basket-table td.num, .basket-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.basket-table td.num, .basket-table th.num { text-align: end; font-variant-numeric: tabular-nums; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.9rem; }
 .toolbar .grow { flex: 1 1 220px; }
@@ -230,7 +230,7 @@ button.danger { background: var(--red-bg); border-color: #fecaca; color: var(--r
 .product-top > div { min-width: 0; }
 .product h3 { margin: 0; font-size: 1.08rem; overflow-wrap: anywhere; }
 .product .brand-line { color: var(--muted); font-size: 0.9rem; margin: 0.1rem 0 0; overflow-wrap: anywhere; }
-.price-block { text-align: right; white-space: nowrap; }
+.price-block { text-align: end; white-space: nowrap; }
 .latest-price { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.02em; }
 .unit-price { color: var(--muted); font-size: 0.9rem; }
 .change { font-weight: 700; font-size: 0.95rem; margin-top: 0.35rem; }
@@ -272,11 +272,11 @@ button.danger { background: var(--red-bg); border-color: #fecaca; color: var(--r
 .history .h-date { color: var(--muted); }
 .history .h-unit { color: var(--muted); }
 .history .h-store { color: var(--muted); font-style: italic; }
-.history .link-btn { margin-left: auto; }
+.history .link-btn { margin-inline-start: auto; }
 
 .chart-wrap { margin-top: 0.8rem; }
 .chart-wrap h4 { margin: 0 0 0.3rem; font-size: 0.95rem; }
-.chart-wrap svg { width: 100%; height: auto; display: block; }
+.chart-wrap svg { width: 100%; height: auto; display: block; direction: ltr; }
 .chart-caption { color: var(--muted); font-size: 0.85rem; margin: 0.25rem 0 0; }
 
 .empty {
@@ -300,3 +300,22 @@ button.danger { background: var(--red-bg); border-color: #fecaca; color: var(--r
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* --- Persian (RTL) --- */
+/* Negative letter-spacing breaks Persian letter joining; never apply it. */
+[dir="rtl"] .brand h1,
+[dir="rtl"] .stat-value,
+[dir="rtl"] .card h2,
+[dir="rtl"] .section-head h2,
+[dir="rtl"] .basket-headline strong,
+[dir="rtl"] .latest-price {
+  letter-spacing: normal;
+}
+[dir="rtl"] body {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+}
+[dir="rtl"] .history .h-store { font-style: normal; }
+/* Numeric and date fields keep left-to-right entry in both languages. */
+input[type="number"], input[type="date"] { direction: ltr; }
+[dir="rtl"] input[type="number"], [dir="rtl"] input[type="date"] { text-align: right; }

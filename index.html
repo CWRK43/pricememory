@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
 
   <header class="app-header">
     <div class="header-inner">
@@ -26,12 +26,17 @@
         <img src="icon.svg" alt="" width="44" height="44">
         <div>
           <h1>PriceMemory</h1>
-          <p>Remember what things used to cost.</p>
+          <p data-i18n="tagline">Remember what things used to cost.</p>
         </div>
       </div>
       <div class="header-actions">
-        <label class="currency-label" for="currency">Currency</label>
-        <select id="currency" name="currency" aria-label="Currency symbol or code">
+        <label class="currency-label" for="language" data-i18n="languageLabel">Language</label>
+        <select id="language" name="language" data-i18n-aria="languageAria" aria-label="Interface language">
+          <option value="en">EN</option>
+          <option value="fa">فارسی</option>
+        </select>
+        <label class="currency-label" for="currency" data-i18n="currencyLabel">Currency</label>
+        <select id="currency" name="currency" data-i18n-aria="currencyAria" aria-label="Currency symbol or code">
           <option value="$">$</option>
           <option value="€">€</option>
           <option value="£">£</option>
@@ -43,127 +48,115 @@
           <option value="R$">R$</option>
           <option value="₩">₩</option>
         </select>
-        <button id="install-btn" type="button" hidden>Install app</button>
+        <button id="install-btn" type="button" hidden data-i18n="installBtn">Install app</button>
       </div>
     </div>
-    <p id="install-hint" class="install-hint" hidden>
-      To install: open your browser menu and choose “Add to Home Screen” or “Install app”.
-      PriceMemory then works offline, like a native app.
-    </p>
+    <p id="install-hint" class="install-hint" hidden data-i18n="installHint">To install: open your browser menu and choose “Add to Home Screen” or “Install app”. PriceMemory then works offline, like a native app.</p>
   </header>
 
   <main id="main" class="layout">
     <p id="status" class="status" role="status" aria-live="polite" tabindex="-1"></p>
 
-    <section class="stats" aria-label="Summary">
-      <div class="stat"><span class="stat-value" id="stat-products">0</span><span class="stat-label">Products</span></div>
-      <div class="stat"><span class="stat-value" id="stat-purchases">0</span><span class="stat-label">Purchases</span></div>
-      <div class="stat"><span class="stat-value" id="stat-basket">—</span><span class="stat-label">Basket inflation</span></div>
-      <div class="stat stat-alert"><span class="stat-value" id="stat-shrink">0</span><span class="stat-label">Shrinkflation alerts</span></div>
+    <section class="stats" data-i18n-aria="statsAria" aria-label="Summary">
+      <div class="stat"><span class="stat-value" id="stat-products">0</span><span class="stat-label" data-i18n="statProducts">Products</span></div>
+      <div class="stat"><span class="stat-value" id="stat-purchases">0</span><span class="stat-label" data-i18n="statPurchases">Purchases</span></div>
+      <div class="stat"><span class="stat-value" id="stat-basket">—</span><span class="stat-label" data-i18n="statBasket">Basket inflation</span></div>
+      <div class="stat stat-alert"><span class="stat-value" id="stat-shrink">0</span><span class="stat-label" data-i18n="statShrink">Shrinkflation alerts</span></div>
     </section>
 
     <section class="card" aria-labelledby="add-heading">
-      <h2 id="add-heading">Add a purchase</h2>
+      <h2 id="add-heading" data-i18n="addHeading">Add a purchase</h2>
       <form id="add-form" novalidate>
         <div class="form-grid">
           <div class="field field-wide">
-            <label for="f-name">Product name *</label>
-            <input id="f-name" name="name" type="text" required maxlength="80" placeholder="e.g. Coffee beans" autocomplete="off" dir="auto">
+            <label for="f-name" data-i18n="productName">Product name *</label>
+            <input id="f-name" name="name" type="text" required maxlength="80" data-i18n-placeholder="productNamePlaceholder" placeholder="e.g. Coffee beans" autocomplete="off" dir="auto">
           </div>
           <div class="field">
-            <label for="f-brand">Brand <span class="optional">(optional)</span></label>
-            <input id="f-brand" name="brand" type="text" maxlength="60" placeholder="e.g. Acme" autocomplete="off" dir="auto">
+            <label for="f-brand"><span data-i18n="brand">Brand</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+            <input id="f-brand" name="brand" type="text" maxlength="60" data-i18n-placeholder="brandPlaceholder" placeholder="e.g. Acme" autocomplete="off" dir="auto">
           </div>
           <div class="field">
-            <label for="f-price">Price paid *</label>
-            <input id="f-price" name="price" type="number" required min="0.01" step="0.01" inputmode="decimal" placeholder="8.99">
+            <label for="f-price" data-i18n="pricePaid">Price paid *</label>
+            <input id="f-price" name="price" type="number" required min="0.01" step="0.01" inputmode="decimal" data-i18n-placeholder="pricePlaceholder" placeholder="8.99">
           </div>
           <div class="field">
-            <label for="f-amount">Quantity amount *</label>
-            <input id="f-amount" name="amount" type="number" required min="0.001" step="any" inputmode="decimal" placeholder="500">
+            <label for="f-amount" data-i18n="quantityAmount">Quantity amount *</label>
+            <input id="f-amount" name="amount" type="number" required min="0.001" step="any" inputmode="decimal" data-i18n-placeholder="amountPlaceholder" placeholder="500">
           </div>
           <div class="field">
-            <label for="f-unit">Quantity unit *</label>
+            <label for="f-unit" data-i18n="quantityUnit">Quantity unit *</label>
             <select id="f-unit" name="unit" required>
-              <option value="g">g (grams)</option>
-              <option value="kg">kg (kilograms)</option>
-              <option value="ml">ml (millilitres)</option>
-              <option value="L">L (litres)</option>
-              <option value="pcs">pcs (pieces)</option>
+              <option value="g" data-i18n="unitG">g (grams)</option>
+              <option value="kg" data-i18n="unitKg">kg (kilograms)</option>
+              <option value="ml" data-i18n="unitMl">ml (millilitres)</option>
+              <option value="L" data-i18n="unitL">L (litres)</option>
+              <option value="pcs" data-i18n="unitPcs">pcs (pieces)</option>
             </select>
           </div>
           <div class="field">
-            <label for="f-store">Store <span class="optional">(optional)</span></label>
-            <input id="f-store" name="store" type="text" maxlength="60" placeholder="e.g. Corner Market" autocomplete="off" dir="auto">
+            <label for="f-store"><span data-i18n="store">Store</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+            <input id="f-store" name="store" type="text" maxlength="60" data-i18n-placeholder="storePlaceholder" placeholder="e.g. Corner Market" autocomplete="off" dir="auto">
           </div>
           <div class="field">
-            <label for="f-date">Date *</label>
+            <label for="f-date" data-i18n="dateLabel">Date *</label>
             <input id="f-date" name="date" type="date" required>
           </div>
         </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
-        <button class="primary" type="submit">Save purchase</button>
+        <button class="primary" type="submit" data-i18n="savePurchase">Save purchase</button>
       </form>
     </section>
 
     <section class="card" aria-labelledby="basket-heading">
-      <h2 id="basket-heading">Your basket inflation</h2>
-      <p class="muted" id="basket-explain">
-        A fixed basket of one standard unit (1 kg, 1 L, or 1 piece) of each product,
-        priced at its earliest vs. latest unit price. Tick “In basket” on products to
-        choose your own basket; with nothing ticked, every product bought at least twice is used.
-      </p>
+      <h2 id="basket-heading" data-i18n="basketHeading">Your basket inflation</h2>
+      <p class="muted" id="basket-explain" data-i18n="basketExplain">A fixed basket of one standard unit (1 kg, 1 L, or 1 piece) of each product, priced at its earliest vs. latest unit price. Tick “In basket” on products to choose your own basket; with nothing ticked, every product bought at least twice is used.</p>
       <div id="basket-result" aria-live="polite"></div>
       <div class="button-row">
-        <button id="basket-auto" type="button">Use automatic basket</button>
+        <button id="basket-auto" type="button" data-i18n="basketAutoBtn">Use automatic basket</button>
       </div>
     </section>
 
     <section aria-labelledby="products-heading">
       <div class="section-head">
-        <h2 id="products-heading">Products</h2>
+        <h2 id="products-heading" data-i18n="productsHeading">Products</h2>
       </div>
       <div class="toolbar">
         <div class="field grow">
-          <label for="search">Search products</label>
-          <input id="search" type="search" placeholder="Search name, brand, or store…" autocomplete="off" dir="auto">
+          <label for="search" data-i18n="searchLabel">Search products</label>
+          <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, brand, or store…" autocomplete="off" dir="auto">
         </div>
         <div class="field">
-          <label for="sort">Sort by</label>
+          <label for="sort" data-i18n="sortLabel">Sort by</label>
           <select id="sort">
-            <option value="recent">Most recent</option>
-            <option value="increase">Biggest unit-price increase</option>
-            <option value="decrease">Biggest unit-price decrease</option>
-            <option value="name">Name (A–Z)</option>
+            <option value="recent" data-i18n="sortRecent">Most recent</option>
+            <option value="increase" data-i18n="sortIncrease">Biggest unit-price increase</option>
+            <option value="decrease" data-i18n="sortDecrease">Biggest unit-price decrease</option>
+            <option value="name" data-i18n="sortName">Name (A–Z)</option>
           </select>
         </div>
       </div>
       <div id="product-list"></div>
-      <p id="empty-state" class="empty" hidden>
-        No purchases yet. Add your first purchase above, or load the clearly labelled demo data below to explore.
-      </p>
-      <p id="no-results" class="empty" hidden>No products match your search.</p>
+      <p id="empty-state" class="empty" hidden data-i18n="emptyState">No purchases yet. Add your first purchase above, or load the clearly labelled demo data below to explore.</p>
+      <p id="no-results" class="empty" hidden data-i18n="noResults">No products match your search.</p>
     </section>
 
     <section class="card" aria-labelledby="data-heading">
-      <h2 id="data-heading">Your data</h2>
-      <p class="muted">
-        Everything is stored only in this browser on this device (localStorage).
-        Nothing is sent anywhere. Export a backup before clearing browser data.
-      </p>
+      <h2 id="data-heading" data-i18n="dataHeading">Your data</h2>
+      <p class="muted" data-i18n="dataExplain">Everything is stored only in this browser on this device (localStorage). Nothing is sent anywhere. Export a backup before clearing browser data.</p>
       <div class="button-row">
-        <button id="export-btn" type="button">Export JSON</button>
+        <button id="export-btn" type="button" data-i18n="exportBtn">Export JSON</button>
         <input id="import-file" type="file" accept="application/json,.json" class="visually-hidden">
-        <label class="button-like" for="import-file">Import JSON</label>
-        <button id="sample-btn" type="button">Load demo data</button>
-        <button id="clear-btn" type="button" class="danger">Clear all data</button>
+        <label class="button-like" for="import-file" data-i18n="importBtn">Import JSON</label>
+        <button id="sample-btn" type="button" data-i18n="sampleBtn">Load demo data</button>
+        <button id="clear-btn" type="button" class="danger" data-i18n="clearBtn">Clear all data</button>
       </div>
-      <p class="muted small">Demo data is fictional sample purchases, added only when you press the button. You can delete them like any other entry, or clear all data.</p>
+      <p class="muted small" data-i18n="demoNote">Demo data is fictional sample purchases, added only when you press the button. You can delete them like any other entry, or clear all data.</p>
     </section>
   </main>
 
   <footer class="app-footer">
-    <p>PriceMemory · On-device only · Works offline after first load · No accounts, no store APIs, no tracking.</p>
+    <p data-i18n="footer">PriceMemory · On-device only · Works offline after first load · No accounts, no store APIs, no tracking.</p>
   </footer>
 
   <script src="app.js"></script>

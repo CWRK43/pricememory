@@ -1,5 +1,7 @@
 # PriceMemory
 
+[English](README.md) · [فارسی](README.fa.md)
+
 **Remember what things used to cost.**
 
 PriceMemory is a personal price memory that lives on your phone. Every time you
@@ -15,6 +17,11 @@ entered yourself, and every byte stays on your device.
 
 ## Features
 
+- **Bilingual English / Persian (فارسی)** — switch with the **EN / فارسی**
+  selector in the header. Persian is fully right-to-left with Persian digits
+  and calendar dates. The first visit follows your browser language
+  (`fa` → Persian, otherwise English); your choice is remembered in its own
+  storage key and never changes your purchases, basket, or currency.
 - **Record purchases** — product, optional brand and store, price, quantity
   amount + unit (`g`, `kg`, `ml`, `L`, `pcs`), and date. Currency symbol/code
   is selectable and remembered.
@@ -54,8 +61,8 @@ entered yourself, and every byte stays on your device.
 
 PriceMemory is on-device only:
 
-- Your purchases, settings, and basket selection are stored in your browser's
-  `localStorage` on your own device.
+- Your purchases, settings, basket selection, and language choice are stored
+  in your browser's `localStorage` on your own device.
 - The only network requests are loading (and checking for updates to) the
   app's own files from wherever you opened it. Your price data is never sent
   anywhere — there is no account, no analytics, and no tracking.
@@ -105,7 +112,7 @@ inflation, grouping, sorting, import sanitizing) is covered by Node's built-in
 test runner — no packages to install:
 
 ```sh
-node --test tests/logic.test.js
+node --test tests/logic.test.js tests/i18n.test.js
 node --check app.js
 node --check sw.js
 ```
@@ -122,6 +129,8 @@ node --check sw.js
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons (SVG + PNG for install prompts and iOS) |
 | `preview.svg` | README illustration |
 | `tests/logic.test.js` | Node tests for the pure logic |
+| `tests/i18n.test.js` | Translation-coverage and English/Persian UI tests |
+| `README.fa.md` | Persian README |
 
 Deployment to GitHub Pages is wired up in `.github/workflows/pages.yml`: it
 runs the tests, stages only the app shell files, and deploys them with

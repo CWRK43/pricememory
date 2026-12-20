@@ -7,7 +7,7 @@
    files are intercepted or cached, and only this app's own caches are
    ever deleted — other apps on the same origin keep theirs. */
 
-var CACHE_NAME = 'pricememory-v2';
+var CACHE_NAME = 'pricememory-v3';
 var APP_SHELL = [
   './',
   'index.html',
