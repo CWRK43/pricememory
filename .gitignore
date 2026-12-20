@@ -1,0 +1,16 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local exports / backups (personal price data — never commit)
+pricememory-export*.json
+*.local.json
+
+# Tooling (none required, but keep the tree clean if used)
+node_modules/
+
+# Staged GitHub Pages artifact (built by the workflow)
+_site/

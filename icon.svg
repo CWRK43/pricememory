@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PriceMemory icon: a price tag with a rising price line">
+  <!-- Maskable-safe: artwork kept inside the central safe zone. -->
+  <rect width="512" height="512" rx="96" fill="#14532d"/>
+  <!-- Price tag, tilted -->
+  <g transform="rotate(-14 256 256)">
+    <path d="M150 130 h150 l112 112 a34 34 0 0 1 0 48 L300 402 a34 34 0 0 1 -48 0 L140 290 a34 34 0 0 1 -10 -24 Z" fill="#fef9c3"/>
+    <path d="M150 130 h150 l112 112 a34 34 0 0 1 0 48 L300 402 a34 34 0 0 1 -48 0 L140 290 a34 34 0 0 1 -10 -24 Z" fill="none" stroke="#a16207" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="196" cy="188" r="24" fill="#14532d"/>
+    <circle cx="196" cy="188" r="10" fill="#fef9c3"/>
+    <!-- Remembered price line with memory dots -->
+    <polyline points="196,330 248,292 282,308 336,238" fill="none" stroke="#b91c1c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="196" cy="330" r="14" fill="#14532d"/>
+    <circle cx="248" cy="292" r="14" fill="#14532d"/>
+    <circle cx="282" cy="308" r="14" fill="#14532d"/>
+    <circle cx="336" cy="238" r="16" fill="#b91c1c"/>
+    <!-- Price lines -->
+    <line x1="218" y1="352" x2="288" y2="352" stroke="#a16207" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>

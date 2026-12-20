@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="PriceMemory — record product prices over time, compare unit prices, spot shrinkflation, and track your personal basket inflation. All data stays on your device.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>PriceMemory — your personal price memory</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PriceMemory">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="44" height="44">
+        <div>
+          <h1>PriceMemory</h1>
+          <p>Remember what things used to cost.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="currency-label" for="currency">Currency</label>
+        <select id="currency" name="currency" aria-label="Currency symbol or code">
+          <option value="$">$</option>
+          <option value="€">€</option>
+          <option value="£">£</option>
+          <option value="¥">¥</option>
+          <option value="₹">₹</option>
+          <option value="CHF">CHF</option>
+          <option value="kr">kr</option>
+          <option value="zł">zł</option>
+          <option value="R$">R$</option>
+          <option value="₩">₩</option>
+        </select>
+        <button id="install-btn" type="button" hidden>Install app</button>
+      </div>
+    </div>
+    <p id="install-hint" class="install-hint" hidden>
+      To install: open your browser menu and choose “Add to Home Screen” or “Install app”.
+      PriceMemory then works offline, like a native app.
+    </p>
+  </header>
+
+  <main id="main" class="layout">
+    <p id="status" class="status" role="status" aria-live="polite" tabindex="-1"></p>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="stat-value" id="stat-products">0</span><span class="stat-label">Products</span></div>
+      <div class="stat"><span class="stat-value" id="stat-purchases">0</span><span class="stat-label">Purchases</span></div>
+      <div class="stat"><span class="stat-value" id="stat-basket">—</span><span class="stat-label">Basket inflation</span></div>
+      <div class="stat stat-alert"><span class="stat-value" id="stat-shrink">0</span><span class="stat-label">Shrinkflation alerts</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a purchase</h2>
+      <form id="add-form" novalidate>
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="f-name">Product name *</label>
+            <input id="f-name" name="name" type="text" required maxlength="80" placeholder="e.g. Coffee beans" autocomplete="off" dir="auto">
+          </div>
+          <div class="field">
+            <label for="f-brand">Brand <span class="optional">(optional)</span></label>
+            <input id="f-brand" name="brand" type="text" maxlength="60" placeholder="e.g. Acme" autocomplete="off" dir="auto">
+          </div>
+          <div class="field">
+            <label for="f-price">Price paid *</label>
+            <input id="f-price" name="price" type="number" required min="0.01" step="0.01" inputmode="decimal" placeholder="8.99">
+          </div>
+          <div class="field">
+            <label for="f-amount">Quantity amount *</label>
+            <input id="f-amount" name="amount" type="number" required min="0.001" step="any" inputmode="decimal" placeholder="500">
+          </div>
+          <div class="field">
+            <label for="f-unit">Quantity unit *</label>
+            <select id="f-unit" name="unit" required>
+              <option value="g">g (grams)</option>
+              <option value="kg">kg (kilograms)</option>
+              <option value="ml">ml (millilitres)</option>
+              <option value="L">L (litres)</option>
+              <option value="pcs">pcs (pieces)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-store">Store <span class="optional">(optional)</span></label>
+            <input id="f-store" name="store" type="text" maxlength="60" placeholder="e.g. Corner Market" autocomplete="off" dir="auto">
+          </div>
+          <div class="field">
+            <label for="f-date">Date *</label>
+            <input id="f-date" name="date" type="date" required>
+          </div>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button class="primary" type="submit">Save purchase</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="basket-heading">
+      <h2 id="basket-heading">Your basket inflation</h2>
+      <p class="muted" id="basket-explain">
+        A fixed basket of one standard unit (1 kg, 1 L, or 1 piece) of each product,
+        priced at its earliest vs. latest unit price. Tick “In basket” on products to
+        choose your own basket; with nothing ticked, every product bought at least twice is used.
+      </p>
+      <div id="basket-result" aria-live="polite"></div>
+      <div class="button-row">
+        <button id="basket-auto" type="button">Use automatic basket</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="products-heading">
+      <div class="section-head">
+        <h2 id="products-heading">Products</h2>
+      </div>
+      <div class="toolbar">
+        <div class="field grow">
+          <label for="search">Search products</label>
+          <input id="search" type="search" placeholder="Search name, brand, or store…" autocomplete="off" dir="auto">
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="recent">Most recent</option>
+            <option value="increase">Biggest unit-price increase</option>
+            <option value="decrease">Biggest unit-price decrease</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="product-list"></div>
+      <p id="empty-state" class="empty" hidden>
+        No purchases yet. Add your first purchase above, or load the clearly labelled demo data below to explore.
+      </p>
+      <p id="no-results" class="empty" hidden>No products match your search.</p>
+    </section>
+
+    <section class="card" aria-labelledby="data-heading">
+      <h2 id="data-heading">Your data</h2>
+      <p class="muted">
+        Everything is stored only in this browser on this device (localStorage).
+        Nothing is sent anywhere. Export a backup before clearing browser data.
+      </p>
+      <div class="button-row">
+        <button id="export-btn" type="button">Export JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" class="visually-hidden">
+        <label class="button-like" for="import-file">Import JSON</label>
+        <button id="sample-btn" type="button">Load demo data</button>
+        <button id="clear-btn" type="button" class="danger">Clear all data</button>
+      </div>
+      <p class="muted small">Demo data is fictional sample purchases, added only when you press the button. You can delete them like any other entry, or clear all data.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>PriceMemory · On-device only · Works offline after first load · No accounts, no store APIs, no tracking.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
