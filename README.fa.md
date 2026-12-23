@@ -1,5 +1,8 @@
 # PriceMemory
 
+
+🌐 **نسخهٔ زنده:** https://cwrk43.github.io/pricememory/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
+
 [English](README.md) · [فارسی](README.fa.md)
 
 **به یاد بیاورید هر چیز قبلاً چقدر می‌ارزید.**

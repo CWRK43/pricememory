@@ -1,5 +1,8 @@
 # PriceMemory
 
+
+🌐 **Live:** https://cwrk43.github.io/pricememory/ · **All tools & guides:** https://cwrk43.github.io/
+
 [English](README.md) · [فارسی](README.fa.md)
 
 **Remember what things used to cost.**
