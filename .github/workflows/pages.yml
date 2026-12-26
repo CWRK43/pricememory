@@ -36,6 +36,7 @@ jobs:
       - name: Run tests and syntax checks
         run: |
           node --test tests/logic.test.js
+          node --test tests/i18n.test.js
           node --check app.js
           node --check sw.js
 
