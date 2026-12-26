@@ -1,19 +1,25 @@
+<div align="center">
+
+<img src="preview.svg" alt="پیش‌نمایش PriceMemory: تورم سبد، هشدار کوچک‌شدن بسته و نمودار قیمت واحد" width="760">
+
 # PriceMemory
 
-
-🌐 **نسخهٔ زنده:** https://cwrk43.github.io/pricememory/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
-
-[English](README.md) · [فارسی](README.fa.md)
-
 **به یاد بیاورید هر چیز قبلاً چقدر می‌ارزید.**
+
+![PWA](https://img.shields.io/badge/PWA-installable-0b1020?style=flat-square)
+![Offline](https://img.shields.io/badge/offline-after_first_load-067647?style=flat-square)
+![EN / فارسی](https://img.shields.io/badge/EN_%2F_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-bilingual-b45309?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-475467?style=flat-square)
+
+[نسخهٔ زنده](https://cwrk43.github.io/pricememory/) · [همهٔ ابزارها و آموزش‌ها](https://cwrk43.github.io/) · [English](README.md)
+
+</div>
 
 PriceMemory حافظهٔ شخصی قیمت‌های شماست که روی گوشی‌تان زندگی می‌کند. هر بار
 چیزی می‌خرید، قیمت و اندازهٔ بسته را یادداشت کنید. با گذشت زمان، PriceMemory
 قیمت واحدِ صادقانه را نشان‌تان می‌دهد، وقتی بسته‌ای بی‌سروصدا کوچک می‌شود و
 قیمت همان می‌ماند هشدار می‌دهد، و می‌گوید سبد خرید *خود شما* چقدر گران شده
 است — نه آمار رسمی، آمار خودتان.
-
-![پیش‌نمایش PriceMemory: تورم سبد، هشدار کوچک‌شدن بسته برای دانهٔ قهوه و نمودار قیمت واحد](preview.svg)
 
 هیچ واسط برنامه‌نویسی فروشگاهی، حساب کاربری یا خوراک خبری در کار نیست. هر
 قیمتی را خودتان وارد کرده‌اید و هر بایتی روی دستگاه خودتان می‌ماند.

@@ -1,19 +1,25 @@
+<div align="center">
+
+<img src="preview.svg" alt="PriceMemory preview: basket inflation, a shrinkflation alert, and a unit-price chart" width="760">
+
 # PriceMemory
 
-
-🌐 **Live:** https://cwrk43.github.io/pricememory/ · **All tools & guides:** https://cwrk43.github.io/
-
-[English](README.md) · [فارسی](README.fa.md)
-
 **Remember what things used to cost.**
+
+![PWA](https://img.shields.io/badge/PWA-installable-0b1020?style=flat-square)
+![Offline](https://img.shields.io/badge/offline-after_first_load-067647?style=flat-square)
+![EN / فارسی](https://img.shields.io/badge/EN_%2F_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-bilingual-b45309?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-475467?style=flat-square)
+
+[Live app](https://cwrk43.github.io/pricememory/) · [All tools & guides](https://cwrk43.github.io/) · [فارسی](README.fa.md)
+
+</div>
 
 PriceMemory is a personal price memory that lives on your phone. Every time you
 buy something, note the price and the package size. Over time, PriceMemory
 shows you the honest unit price, warns you when a package quietly shrinks
 while the price stays the same, and tells you how much *your* basket of
 groceries has inflated — not the official statistic, yours.
-
-![PriceMemory preview: basket inflation, a shrinkflation alert for coffee beans, and a unit-price chart](preview.svg)
 
 There are no store APIs, no accounts, and no feeds. Every price is one you
 entered yourself, and every byte stays on your device.

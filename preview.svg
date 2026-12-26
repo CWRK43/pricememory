@@ -1,98 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="PriceMemory preview: a phone showing basket inflation, a shrinkflation alert for coffee beans, and a unit-price chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="PriceMemory preview: basket inflation, a shrinkflation alert, and a unit-price chart">
+  <title>PriceMemory — Midnight Atelier preview</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14532d"/>
-      <stop offset="1" stop-color="#052e16"/>
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1b2752"/>
     </linearGradient>
-    <clipPath id="phoneClip"><rect x="700" y="52" width="372" height="656" rx="40"/></clipPath>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb454"/><stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
   </defs>
-
-  <rect width="1200" height="760" fill="url(#bg)"/>
-  <circle cx="1080" cy="80" r="190" fill="#ffffff" opacity="0.05"/>
-  <circle cx="120" cy="700" r="230" fill="#ffffff" opacity="0.05"/>
-
-  <!-- Left: pitch -->
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <g transform="translate(72 74)">
-      <rect width="72" height="72" rx="16" fill="#ffffff"/>
-      <g transform="translate(8 8) scale(0.109)">
-        <rect width="512" height="512" rx="96" fill="#14532d"/>
-        <g transform="rotate(-14 256 256)">
-          <path d="M150 130 h150 l112 112 a34 34 0 0 1 0 48 L300 402 a34 34 0 0 1 -48 0 L140 290 a34 34 0 0 1 -10 -24 Z" fill="#fef9c3" stroke="#a16207" stroke-width="10" stroke-linejoin="round"/>
-          <circle cx="196" cy="188" r="24" fill="#14532d"/>
-          <polyline points="196,330 248,292 282,308 336,238" fill="none" stroke="#b91c1c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="196" cy="330" r="14" fill="#14532d"/><circle cx="248" cy="292" r="14" fill="#14532d"/>
-          <circle cx="282" cy="308" r="14" fill="#14532d"/><circle cx="336" cy="238" r="16" fill="#b91c1c"/>
-        </g>
-      </g>
-      <text x="90" y="48" font-size="40" font-weight="800" fill="#ffffff">PriceMemory</text>
-    </g>
-
-    <text x="72" y="238" font-size="46" font-weight="800" fill="#ffffff">Remember what</text>
-    <text x="72" y="292" font-size="46" font-weight="800" fill="#ffffff">things used to cost.</text>
-    <text x="72" y="340" font-size="21" fill="#bbf7d0">Your own price history — no store APIs,</text>
-    <text x="72" y="370" font-size="21" fill="#bbf7d0">no account, nothing leaves your device.</text>
-
-    <g font-size="21" fill="#ffffff">
-      <circle cx="86" cy="438" r="7" fill="#facc15"/><text x="110" y="446">Unit-price comparison (per kg / L / pc)</text>
-      <circle cx="86" cy="488" r="7" fill="#facc15"/><text x="110" y="496">Shrinkflation alerts when packs shrink</text>
-      <circle cx="86" cy="538" r="7" fill="#facc15"/><text x="110" y="546">Personal basket inflation, earliest vs latest</text>
-      <circle cx="86" cy="588" r="7" fill="#facc15"/><text x="110" y="596">Installable PWA · works offline</text>
-    </g>
-
-    <rect x="72" y="640" width="470" height="52" rx="26" fill="#ffffff" opacity="0.12"/>
-    <text x="98" y="674" font-size="19" fill="#dcfce7">On-device only · Export / import JSON · Open source</text>
-  </g>
-
-  <!-- Right: phone with the actual UI -->
-  <rect x="688" y="40" width="396" height="680" rx="50" fill="#0b1f12"/>
-  <g clip-path="url(#phoneClip)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <rect x="700" y="52" width="372" height="656" fill="#f6f7f2"/>
-    <!-- App header -->
-    <rect x="700" y="52" width="372" height="86" fill="#14532d"/>
-    <rect x="724" y="74" width="42" height="42" rx="9" fill="#ffffff"/>
-    <path d="M735 84 h16 l12 12 -14 14 -12 -12 z" fill="#fef9c3" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/>
-    <polyline points="737,104 744,97 748,100 755,91" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="780" y="94" font-size="24" font-weight="800" fill="#ffffff">PriceMemory</text>
-    <text x="780" y="118" font-size="13" fill="#bbf7d0">Remember what things used to cost.</text>
-
-    <!-- Stats -->
-    <g>
-      <rect x="724" y="158" width="152" height="66" rx="13" fill="#ffffff" stroke="#d7e0d2"/>
-      <text x="742" y="190" font-size="25" font-weight="800" fill="#17251a">6</text>
-      <text x="742" y="212" font-size="13" fill="#5b6b5e">Products</text>
-      <rect x="892" y="158" width="156" height="66" rx="13" fill="#ffffff" stroke="#d7e0d2"/>
-      <text x="910" y="190" font-size="25" font-weight="800" fill="#b91c1c">▲ +14.4%</text>
-      <text x="910" y="212" font-size="13" fill="#5b6b5e">Basket inflation</text>
-    </g>
-
-    <!-- Basket card -->
-    <rect x="724" y="240" width="324" height="118" rx="14" fill="#ffffff" stroke="#d7e0d2"/>
-    <text x="744" y="272" font-size="17" font-weight="700" fill="#17251a">Your basket inflation</text>
-    <text x="744" y="304" font-size="15" fill="#5b6b5e">Same fixed basket:</text>
-    <text x="744" y="334" font-size="19" font-weight="700" fill="#17251a">$37.76 → $43.18</text>
-    <text x="1004" y="334" font-size="19" font-weight="800" fill="#b91c1c" text-anchor="end">▲ +14.4%</text>
-
-    <!-- Product card with shrinkflation -->
-    <rect x="724" y="374" width="324" height="262" rx="14" fill="#ffffff" stroke="#d7e0d2"/>
-    <text x="744" y="408" font-size="19" font-weight="700" fill="#17251a">Coffee beans</text>
-    <text x="744" y="430" font-size="14" fill="#5b6b5e">Acme · Latest: 450 g</text>
-    <text x="1028" y="408" font-size="23" font-weight="800" fill="#17251a" text-anchor="end">$9.49</text>
-    <text x="1028" y="430" font-size="14" fill="#5b6b5e" text-anchor="end">$21.09 / kg</text>
-    <text x="744" y="458" font-size="15" font-weight="700" fill="#b91c1c">▲ +11.1% <tspan font-weight="400" fill="#5b6b5e">unit price vs previous</tspan></text>
-
-    <rect x="744" y="474" width="284" height="66" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-    <text x="758" y="498" font-size="14.5" font-weight="800" fill="#92400e">⚠ Shrinkflation alert</text>
-    <text x="758" y="520" font-size="13.5" fill="#78350f">500 g → 450 g (−10.0%), price stayed $9.49.</text>
-    <text x="758" y="537" font-size="13.5" fill="#78350f">Unit price $18.98/kg → $21.09/kg (+11.1%).</text>
-
-    <!-- Mini chart -->
-    <text x="744" y="570" font-size="14" font-weight="700" fill="#17251a">Unit price over time</text>
-    <line x1="744" y1="612" x2="1028" y2="612" stroke="#d7e0d2"/>
-    <polyline points="758,604 886,590 1014,560" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="758" cy="604" r="4.5" fill="#14532d"/>
-    <circle cx="886" cy="590" r="4.5" fill="#14532d"/>
-    <circle cx="1014" cy="560" r="4.5" fill="#b91c1c"/>
-  </g>
-  <rect x="688" y="40" width="396" height="680" rx="50" fill="none" stroke="#1f3d28" stroke-width="3"/>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1100" cy="40" r="230" fill="#ffb454" opacity=".16"/>
+  <circle cx="60" cy="610" r="200" fill="#5ee0c0" opacity=".13"/>
+  <rect x="72" y="86" width="64" height="64" rx="18" fill="url(#amber)"/>
+  <text x="104" y="132" text-anchor="middle" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="34" font-weight="800" fill="#201304">P</text>
+  <text x="72" y="238" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="-1" fill="#ffffff">PriceMemory</text>
+  <text x="74" y="300" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="34" fill="#b9c4e8">Remember what things</text>
+  <text x="74" y="348" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="34" fill="#b9c4e8">used to cost.</text>
+  <rect x="74" y="402" width="118" height="44" rx="22" fill="rgba(255,255,255,.12)"/><text x="133.0" y="431" text-anchor="middle" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffffff">PWA</text>
+  <rect x="206" y="402" width="150" height="44" rx="22" fill="rgba(255,255,255,.12)"/><text x="281.0" y="431" text-anchor="middle" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffffff">Offline</text>
+  <rect x="370" y="402" width="190" height="44" rx="22" fill="rgba(255,255,255,.12)"/><text x="465.0" y="431" text-anchor="middle" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffffff">EN / فارسی</text>
+  <text x="74" y="522" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="22" fill="#8494c0">cwrk43.github.io/pricememory</text>
+  <rect x="640" y="96" width="488" height="478" rx="28" fill="#f7f5ef"/>
+  <rect x="640" y="96" width="488" height="478" rx="28" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+  <circle cx="684" cy="140" r="8" fill="#ffb454"/><circle cx="714" cy="140" r="8" fill="#5ee0c0"/><circle cx="744" cy="140" r="8" fill="#8494c0"/>
+  <circle cx="712" cy="194" r="9" fill="#ffb454"/><text x="738" y="192" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="25" font-weight="700" fill="#101828">Coffee beans</text><text x="738" y="222" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="20" fill="#475467">450 g · unit price up</text><text x="1088" y="206" text-anchor="end" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="24" font-weight="800" fill="#b42318">▲ 18%</text><line x1="680" y1="252" x2="1088" y2="252" stroke="#eaecf0" stroke-width="2"/><circle cx="712" cy="286" r="9" fill="#5ee0c0"/><text x="738" y="284" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="25" font-weight="700" fill="#101828">Milk 1 L</text><text x="738" y="314" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="20" fill="#475467">basket staple</text><text x="1088" y="298" text-anchor="end" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="24" font-weight="800" fill="#101828">—</text><line x1="680" y1="344" x2="1088" y2="344" stroke="#eaecf0" stroke-width="2"/><rect x="680" y="368" width="408" height="64" rx="16" fill="#fff4e0" stroke="#e3b341"/><text x="706" y="408" font-family="system-ui,'Segoe UI',Tahoma,Arial,sans-serif" font-size="22" font-weight="700" fill="#92400e">Smaller pack, same price</text><polyline points="690,510 790,492 880,500 970,462 1078,438" fill="none" stroke="#067647" stroke-width="6" stroke-linecap="round"/><circle cx="1078" cy="438" r="9" fill="#067647"/>
 </svg>
